@@ -84,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Brand Identity */}
         <Link
           to="/"
-          className="flex items-center gap-3 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 rounded-xl"
+          className="flex items-center gap-2.5 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 rounded-xl"
         >
           <div className="relative w-9 h-9 shrink-0 rounded-xl overflow-hidden border border-emerald-400/45 shadow-[0_0_16px_rgba(16,185,129,0.25)] group-hover:scale-105 transition-transform duration-200">
             <img
@@ -98,14 +98,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             />
           </div>
-          <div className="min-w-0">
-            <div className="text-sm font-display font-bold tracking-tight text-white flex items-center gap-1.5">
-              <span className="truncate">{profile.name}</span>
+          <div className="shrink-0">
+            <div className="text-sm font-display font-bold tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap">
+              <span>{profile.name}</span>
               <span className="shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
                 AI.ENG
               </span>
             </div>
-            <div className="text-[11px] text-slate-400 hidden sm:block truncate">
+            <div className="text-[11px] text-slate-400 hidden 2xl:block whitespace-nowrap">
               Data Science • ML • GenAI &amp; Agentic Systems
             </div>
           </div>
@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Desktop Links with Spatial layoutId Pill */}
         <nav
           aria-label="Primary navigation"
-          className="hidden xl:flex items-center gap-0.5 p-1 rounded-xl bg-white/[0.03] border border-white/[0.07]"
+          className="hidden xl:flex items-center gap-0.5 p-1 rounded-xl bg-white/[0.03] border border-white/[0.07] shrink-0"
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.href}
                 type="button"
                 onClick={() => handleNavClick(item.href)}
-                className={`relative px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 ${
+                className={`relative px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors duration-150 ${
                   isActive
                     ? 'text-white'
                     : 'text-slate-300 hover:text-white'
@@ -144,13 +144,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Action Controls */}
-        <div className="hidden md:flex items-center gap-2 shrink-0">
+        <div className="hidden md:flex items-center gap-1.5 shrink-0">
           {/* 3D Background Geometry Switcher */}
           <button
             type="button"
             onClick={cycleSceneMode}
             title="Switch 3D Background Geometry"
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-mono bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] text-cyan-300 transition-colors duration-150"
+            className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-mono bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] text-cyan-300 whitespace-nowrap transition-colors duration-150"
           >
             <Box className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span className="uppercase tabular-numerals">3D: {sceneMode}</span>
@@ -166,7 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 : 'Switch to Elevated Slate Contrast'
             }
             aria-label="Toggle Studio Surface Contrast"
-            className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] text-slate-300 hover:text-white transition-colors duration-150"
+            className="hidden lg:inline-flex p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] text-slate-300 hover:text-white transition-colors duration-150"
           >
             {lightMode ? (
               <Moon className="w-3.5 h-3.5 text-emerald-300" />
@@ -179,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenAssistant}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 transition-colors duration-150"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 whitespace-nowrap transition-colors duration-150"
           >
             <Bot className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
             <span>Saurav AI</span>
@@ -188,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Open Control Dashboard */}
           <Link
             to="/admin"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] text-slate-200 transition-colors duration-150"
+            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] text-slate-200 whitespace-nowrap transition-colors duration-150"
           >
             <Sliders className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
             <span>Dashboard</span>
@@ -198,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href={asset('/Saurav_Kumar_Resume.pdf')}
             download="Saurav_Kumar_Resume.pdf"
-            className="shimmer-sweep inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.28)] transition"
+            className="shimmer-sweep inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.28)] whitespace-nowrap transition"
           >
             <Download className="w-3.5 h-3.5 shrink-0" />
             <span>Résumé</span>
