@@ -371,14 +371,14 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
                 <MessageSquareCode className="w-3 h-3 text-emerald-400" />
                 <span>SUGGESTED QUERIES:</span>
               </div>
-              <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-                {suggestions.map((sug, idx) => (
+              <div className="flex flex-wrap gap-1.5 pb-0.5">
+                {suggestions.slice(0, 3).map((sug, idx) => (
                   <button
                     key={idx}
                     type="button"
                     disabled={isStreaming}
                     onClick={() => sendMessage(sug)}
-                    className="shrink-0 text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/40 text-slate-300 hover:text-white transition"
+                    className="text-left text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/40 text-slate-300 hover:text-white transition"
                   >
                     {sug}
                   </button>
