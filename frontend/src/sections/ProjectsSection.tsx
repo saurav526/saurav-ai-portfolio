@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Cpu,
+  ExternalLink,
   Github,
   Layers,
   Sparkles,
@@ -175,6 +176,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2.5">
+                          {project.live_url && (
+                            <a
+                              href={project.live_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3.5 min-h-[42px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-semibold text-emerald-200 transition"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                              <span>Live App</span>
+                            </a>
+                          )}
+
                           {project.github_url && (
                             <a
                               href={project.github_url}
