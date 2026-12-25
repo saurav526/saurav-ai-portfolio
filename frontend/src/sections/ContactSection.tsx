@@ -18,6 +18,7 @@ import { Section3DBackdrop } from '../components/Section3DBackdrop';
 interface ContactSectionProps {
   profile: ProfileConfig;
 }
+
 export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -79,41 +80,46 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
 
   return (
     <section id="contact" className="relative py-24 overflow-hidden">
-      <Section3DBackdrop variant="neural" accent="cyan" />
+      <Section3DBackdrop variant="neural" accent="emerald" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-xs font-mono text-cyan-300 mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs font-mono text-emerald-300 mb-3">
             <span>08 // INITIATE CONNECTION</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Let's Build{' '}
-            <span className="bg-gradient-to-r from-violet-400 to-cyan-300 bg-clip-text text-transparent">
+          <h2 className="font-display-section font-bold text-white">
+            Let&apos;s Build{' '}
+            <span className="section-gradient-text">
               Intelligent AI Systems Together
             </span>
           </h2>
-          <p className="text-sm text-slate-400 mt-2">
+          <p className="text-sm text-slate-400 mt-2 prose-measure">
             Reach out for AI engineering, Data Science internships, Machine Learning collaborations, or technical discussions.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left Column: Direct Channels */}
-          <div className="lg:col-span-5 space-y-4">
-            <Tilt3DCard intensity={8} className="rounded-2xl">
-              <div className="rounded-2xl border border-white/10 bg-[#080c19]/90 p-6 backdrop-blur-xl space-y-5">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          <div className="lg:col-span-5 space-y-4 min-w-0">
+            <Tilt3DCard
+              intensity={7}
+              pedestal
+              glowColor="rgba(16, 185, 129, 0.18)"
+              className="rounded-2xl"
+            >
+              <div className="rounded-2xl studio-hairline bg-[#0d121a] p-6 space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/30 text-xs text-emerald-300">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
                   <span>{profile.availability_status}</span>
                 </div>
 
-                <div className="space-y-4 pt-1">
+                <div className="space-y-3 pt-1">
                   <a
                     href={`mailto:${profile.email}`}
-                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 transition"
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.09] transition min-w-0"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center shrink-0">
-                      <Mail className="w-5 h-5 text-cyan-300" />
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-400/30 flex items-center justify-center shrink-0">
+                      <Mail className="w-5 h-5 text-emerald-300" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-[11px] font-mono text-slate-400">
@@ -127,16 +133,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
 
                   <a
                     href={`tel:${profile.phone}`}
-                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 transition"
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.09] transition min-w-0"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-cyan-500/12 border border-cyan-400/30 flex items-center justify-center shrink-0">
                       <Phone className="w-5 h-5 text-cyan-300" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-[11px] font-mono text-slate-400">
                         PHONE / WHATSAPP
                       </div>
-                      <div className="text-xs sm:text-sm font-semibold text-white">
+                      <div className="text-xs sm:text-sm font-semibold text-white tabular-numerals">
                         {profile.phone}
                       </div>
                     </div>
@@ -146,10 +152,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     href={profile.linkedin_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 transition"
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.09] transition min-w-0"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-                      <Linkedin className="w-5 h-5 text-cyan-300" />
+                    <div className="w-10 h-10 rounded-xl bg-sky-500/12 border border-sky-400/30 flex items-center justify-center shrink-0">
+                      <Linkedin className="w-5 h-5 text-sky-300" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-[11px] font-mono text-slate-400">
@@ -165,30 +171,30 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     href={profile.github_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 transition"
+                    className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.09] transition min-w-0"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center shrink-0">
-                      <Github className="w-5 h-5 text-violet-300" />
+                    <div className="w-10 h-10 rounded-xl bg-amber-500/12 border border-amber-400/30 flex items-center justify-center shrink-0">
+                      <Github className="w-5 h-5 text-amber-300" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-[11px] font-mono text-slate-400">
                         GITHUB REPOSITORIES
                       </div>
-                      <div className="text-xs sm:text-sm font-semibold text-white">
+                      <div className="text-xs sm:text-sm font-semibold text-white truncate">
                         github.com/saurav526
                       </div>
                     </div>
                   </a>
 
-                  <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                  <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.09] min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-400/30 flex items-center justify-center shrink-0">
                       <MapPin className="w-5 h-5 text-emerald-300" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-[11px] font-mono text-slate-400">
                         LOCATION
                       </div>
-                      <div className="text-xs sm:text-sm font-semibold text-white">
+                      <div className="text-xs sm:text-sm font-semibold text-white truncate">
                         {profile.location}
                       </div>
                     </div>
@@ -199,20 +205,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
-            <Tilt3DCard intensity={6} className="h-full rounded-2xl">
+          <div className="lg:col-span-7 min-w-0">
+            <Tilt3DCard
+              intensity={5.5}
+              pedestal
+              glowColor="rgba(34, 211, 238, 0.18)"
+              className="h-full rounded-2xl"
+            >
               <form
                 onSubmit={handleSubmit}
-                className="h-full rounded-2xl border border-white/10 bg-[#080c19]/90 p-6 sm:p-8 backdrop-blur-xl flex flex-col justify-between space-y-5"
+                className="h-full rounded-2xl studio-hairline bg-[#0d121a] p-6 sm:p-8 flex flex-col justify-between space-y-5"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <h3 className="text-lg font-bold text-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <h3 className="text-lg font-display font-bold text-white">
                       Send a Direct Message
                     </h3>
-                    <span className="inline-flex items-center gap-1 text-xs font-mono text-cyan-300">
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                      Validated & Spam-Protected
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-300">
+                      <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                      Validated &amp; Spam-Protected
                     </span>
                   </div>
 
@@ -238,7 +249,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g., Priya Sharma"
-                        className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none"
+                        className="w-full min-h-[44px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none transition"
                       />
                     </div>
                     <div>
@@ -251,7 +262,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="priya@company.com"
-                        className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none"
+                        className="w-full min-h-[44px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none transition"
                       />
                     </div>
                   </div>
@@ -266,7 +277,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="AI Engineer / Data Science Opportunity"
-                      className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none"
+                      className="w-full min-h-[44px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none transition"
                     />
                   </div>
 
@@ -280,7 +291,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell me about your role, project, or collaboration idea..."
-                      className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none resize-none"
+                      className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none resize-none transition"
                     />
                   </div>
 
@@ -300,7 +311,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                         href={result.mailtoUrl}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 text-xs font-mono text-emerald-100 transition"
                       >
-                        <span>Open Pre-Filled Email in Mail Client (mailto Fallback)</span>
+                        <span>
+                          Open Pre-Filled Email in Mail Client (mailto Fallback)
+                        </span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </div>
@@ -311,9 +324,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 disabled:opacity-50 text-xs sm:text-sm font-semibold text-white shadow-[0_0_25px_rgba(139,92,246,0.4)] transition"
+                    className="shimmer-sweep inline-flex items-center gap-2 px-6 min-h-[46px] rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 disabled:opacity-50 text-xs sm:text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(16,185,129,0.28)] transition"
                   >
-                    <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4 shrink-0" />
                     <span>
                       {submitting ? 'Transmitting Message...' : 'Send Message'}
                     </span>
@@ -321,7 +334,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
 
                   <a
                     href={`mailto:${profile.email}`}
-                    className="text-xs font-mono text-slate-400 hover:text-cyan-300 transition"
+                    className="text-xs font-mono text-slate-400 hover:text-cyan-300 transition truncate"
                   >
                     Or email directly: {profile.email}
                   </a>
