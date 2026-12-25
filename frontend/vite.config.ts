@@ -7,7 +7,6 @@ export default defineConfig({
   resolve: {
     alias: {
       'react-router-dom': path.resolve(__dirname, './src/lib/router.tsx'),
-      'framer-motion': path.resolve(__dirname, './src/lib/motion.tsx'),
     },
   },
   server: {
