@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {ArrowLeft,CheckCircle2,
+import { motion } from 'framer-motion';
+import {
+  ArrowLeft,
+  CheckCircle2,
   Cpu,
   FolderKanban,
   Mail,
@@ -139,12 +142,28 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       category: newProjCategory,
       short_description: newProjDesc.trim(),
       overview: newProjDesc.trim(),
-      problem_statement: 'Addressing complex operational and analytical challenges with AI.',
+      problem_statement:
+        'Addressing complex operational and analytical challenges with AI.',
       proposed_solution: newProjDesc.trim(),
       architecture_nodes: [
-        { id: 'in', label: 'Data & Query Input', sublabel: 'Validated Schema', layer: 'Ingestion' },
-        { id: 'core', label: 'AI / ML Core Engine', sublabel: newProjSubtitle || 'Inference', layer: 'Intelligence' },
-        { id: 'out', label: 'FastAPI & Dashboard Output', sublabel: 'Structured Response', layer: 'Serving' },
+        {
+          id: 'in',
+          label: 'Data & Query Input',
+          sublabel: 'Validated Schema',
+          layer: 'Ingestion',
+        },
+        {
+          id: 'core',
+          label: 'AI / ML Core Engine',
+          sublabel: newProjSubtitle || 'Inference',
+          layer: 'Intelligence',
+        },
+        {
+          id: 'out',
+          label: 'FastAPI & Dashboard Output',
+          sublabel: 'Structured Response',
+          layer: 'Serving',
+        },
       ],
       architecture_edges: [
         { source: 'in', target: 'core', label: 'Features' },
@@ -160,12 +179,16 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         .map((s) => s.trim())
         .filter(Boolean),
       key_features: [newProjDesc.trim()],
-      implementation_details: ['Modular Python architecture with automated testing.'],
+      implementation_details: [
+        'Modular Python architecture with automated testing.',
+      ],
       challenges: ['Ensuring low-latency, grounded predictions.'],
-      future_improvements: ['Expand evaluation benchmarks and observability.'],
+      future_improvements: [
+        'Expand evaluation benchmarks and observability.',
+      ],
       github_url: newProjGithub.trim(),
       disclaimer: null,
-      accent_color: '#8b5cf6',
+      accent_color: '#10b981',
       featured: true,
       display_order: portfolio.projects.length + 1,
     });
@@ -191,20 +214,22 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-300 mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-xs font-mono text-cyan-300 mb-2">
               <Sliders className="w-3.5 h-3.5" />
-              <span>PORTFOLIO CONTROL CENTER (OPEN ACCESS — NO LOGIN REQUIRED)</span>
+              <span>
+                PORTFOLIO CONTROL CENTER (OPEN ACCESS — NO LOGIN REQUIRED)
+              </span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
+            <h1 className="text-2xl sm:text-4xl font-display font-bold text-white">
               Live Portfolio Management Dashboard
             </h1>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={handleResetDefault}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono text-slate-300 transition"
+              className="inline-flex items-center gap-1.5 px-3.5 min-h-[42px] rounded-xl bg-[#0d121a] hover:bg-[#131a25] border border-white/10 text-xs font-mono text-slate-300 transition"
             >
               <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
               <span>Reset Defaults</span>
@@ -212,7 +237,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
             <Link
               to="/"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-xs font-semibold text-slate-950 transition"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Return to Live Portfolio</span>
@@ -221,20 +246,32 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         </div>
 
         {statusBanner && (
-          <div className="rounded-xl bg-emerald-500/15 border border-emerald-500/40 px-4 py-3 flex items-center gap-2.5 text-xs text-emerald-200">
+          <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-4 py-3 flex items-center gap-2.5 text-xs text-emerald-200">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{statusBanner}</span>
           </div>
         )}
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+        <div className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-4">
           {[
             { id: 'overview', label: 'Overview & Availability', icon: Cpu },
             { id: 'profile', label: 'Edit Bio & Social Links', icon: Sliders },
-            { id: 'skills', label: `Manage Skills (${portfolio.skills.length})`, icon: Wrench },
-            { id: 'projects', label: `Manage Projects (${portfolio.projects.length})`, icon: FolderKanban },
-            { id: 'contacts', label: `Contact Submissions (${contacts.length})`, icon: Mail },
+            {
+              id: 'skills',
+              label: `Manage Skills (${portfolio.skills.length})`,
+              icon: Wrench,
+            },
+            {
+              id: 'projects',
+              label: `Manage Projects (${portfolio.projects.length})`,
+              icon: FolderKanban,
+            },
+            {
+              id: 'contacts',
+              label: `Contact Submissions (${contacts.length})`,
+              icon: Mail,
+            },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -243,14 +280,23 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition ${
+                className={`relative inline-flex items-center gap-2 px-4 min-h-[42px] rounded-xl text-xs font-semibold transition-colors ${
                   active
-                    ? 'bg-gradient-to-r from-violet-600 to-cyan-600 text-white'
-                    : 'bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-300'
+                    ? 'text-slate-950'
+                    : 'bg-[#0d121a] hover:bg-[#131a25] border border-white/10 text-slate-300'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{tab.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="admin-active-tab"
+                    transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400"
+                  />
+                )}
+                <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
+                <span className="relative z-10 tabular-numerals">
+                  {tab.label}
+                </span>
               </button>
             );
           })}
@@ -260,49 +306,49 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         {activeTab === 'overview' && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="rounded-2xl border border-white/10 bg-[#080c19]/90 p-5">
+              <div className="rounded-2xl studio-hairline bg-[#0d121a] p-5">
                 <div className="text-xs font-mono text-slate-400">
                   Flagship Projects
                 </div>
-                <div className="text-3xl font-extrabold text-white mt-1">
+                <div className="text-3xl font-display font-bold text-white mt-1 tabular-numerals">
                   {portfolio.projects.length}
                 </div>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#080c19]/90 p-5">
+              <div className="rounded-2xl studio-hairline bg-[#0d121a] p-5">
                 <div className="text-xs font-mono text-slate-400">
                   Categorized Skills
                 </div>
-                <div className="text-3xl font-extrabold text-cyan-300 mt-1">
+                <div className="text-3xl font-display font-bold text-cyan-300 mt-1 tabular-numerals">
                   {portfolio.skills.length}
                 </div>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#080c19]/90 p-5">
+              <div className="rounded-2xl studio-hairline bg-[#0d121a] p-5">
                 <div className="text-xs font-mono text-slate-400">
                   Certifications
                 </div>
-                <div className="text-3xl font-extrabold text-violet-300 mt-1">
+                <div className="text-3xl font-display font-bold text-amber-300 mt-1 tabular-numerals">
                   {portfolio.certifications.length}
                 </div>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-[#080c19]/90 p-5">
+              <div className="rounded-2xl studio-hairline bg-[#0d121a] p-5">
                 <div className="text-xs font-mono text-slate-400">
                   Contact Messages
                 </div>
-                <div className="text-3xl font-extrabold text-emerald-300 mt-1">
+                <div className="text-3xl font-display font-bold text-emerald-300 mt-1 tabular-numerals">
                   {contacts.length}
                 </div>
               </div>
             </div>
 
             {/* Live Availability Controller */}
-            <div className="rounded-2xl border border-white/15 bg-[#080c19]/90 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl studio-hairline bg-[#0d121a] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-mono uppercase tracking-wider text-cyan-400 mb-1">
+                <div className="text-xs font-mono uppercase tracking-wider text-cyan-300 mb-1">
                   Hero Availability Status Controller
                 </div>
-                <div className="text-base font-bold text-white flex items-center gap-2">
+                <div className="text-base font-display font-bold text-white flex items-center gap-2">
                   <span
-                    className={`w-2.5 h-2.5 rounded-full ${
+                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${
                       profileForm.availability_active
                         ? 'bg-emerald-400'
                         : 'bg-amber-400'
@@ -315,7 +361,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               <button
                 type="button"
                 onClick={handleToggleAvailability}
-                className="px-4 py-2.5 rounded-xl bg-violet-600/25 hover:bg-violet-600/40 border border-violet-500/40 text-xs font-semibold text-white transition"
+                className="px-4 min-h-[44px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-semibold text-emerald-200 transition shrink-0"
               >
                 Toggle Availability Status
               </button>
@@ -327,10 +373,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         {activeTab === 'profile' && (
           <form
             onSubmit={handleSaveProfile}
-            className="rounded-2xl border border-white/15 bg-[#080c19]/90 p-6 space-y-4"
+            className="rounded-2xl studio-hairline bg-[#0d121a] p-6 space-y-4"
           >
-            <h2 className="text-lg font-bold text-white mb-2">
-              Update Biography, Headline & Contact Links
+            <h2 className="text-lg font-display font-bold text-white mb-2">
+              Update Biography, Headline &amp; Contact Links
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -343,7 +389,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, name: e.target.value })
                   }
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="w-full min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
               </div>
               <div>
@@ -359,7 +405,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       availability_status: e.target.value,
                     })
                   }
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="w-full min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
               </div>
               <div>
@@ -372,7 +418,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, email: e.target.value })
                   }
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="w-full min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
               </div>
               <div>
@@ -385,7 +431,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, phone: e.target.value })
                   }
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="w-full min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
               </div>
               <div>
@@ -401,7 +447,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       github_url: e.target.value,
                     })
                   }
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="w-full min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
               </div>
               <div>
@@ -417,7 +463,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       linkedin_url: e.target.value,
                     })
                   }
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="w-full min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
               </div>
             </div>
@@ -432,13 +478,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 onChange={(e) =>
                   setProfileForm({ ...profileForm, bio: e.target.value })
                 }
-                className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-xs font-semibold text-slate-950 transition"
             >
               <Save className="w-4 h-4" />
               <span>Save Profile Changes</span>
@@ -451,7 +497,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           <div className="space-y-6">
             <form
               onSubmit={handleAddSkill}
-              className="rounded-2xl border border-white/15 bg-[#080c19]/90 p-6 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+              className="rounded-2xl studio-hairline bg-[#0d121a] p-6 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
             >
               <div>
                 <label className="block text-xs font-mono text-slate-400 mb-1">
@@ -463,7 +509,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   value={newSkillName}
                   onChange={(e) => setNewSkillName(e.target.value)}
                   placeholder="e.g., CrewAI"
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2 text-xs text-white"
+                  className="w-full min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3 py-2 text-xs text-white"
                 />
               </div>
               <div>
@@ -473,7 +519,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 <select
                   value={newSkillCategory}
                   onChange={(e) => setNewSkillCategory(e.target.value)}
-                  className="w-full rounded-xl bg-[#0b1022] border border-white/10 px-3 py-2 text-xs text-white"
+                  className="w-full min-h-[42px] rounded-xl bg-[#090d14] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3 py-2 text-xs text-white"
                 >
                   <option>Programming</option>
                   <option>AI and Machine Learning</option>
@@ -494,12 +540,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   value={newSkillDesc}
                   onChange={(e) => setNewSkillDesc(e.target.value)}
                   placeholder="Brief technical context"
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2 text-xs text-white"
+                  className="w-full min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3 py-2 text-xs text-white"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-semibold text-white"
+                className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-xs font-semibold text-slate-950 transition"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Skill</span>
@@ -510,20 +556,21 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               {portfolio.skills.map((sk) => (
                 <div
                   key={sk.id}
-                  className="rounded-xl border border-white/10 bg-[#080c19]/80 p-3.5 flex items-center justify-between gap-2"
+                  className="rounded-xl studio-hairline bg-[#0c1118] p-3.5 flex items-center justify-between gap-2 min-w-0"
                 >
-                  <div>
-                    <div className="text-xs font-bold text-white">
+                  <div className="min-w-0">
+                    <div className="text-xs font-display font-bold text-white truncate">
                       {sk.name}
                     </div>
-                    <div className="text-[10px] font-mono text-cyan-300">
+                    <div className="text-[10px] font-mono text-cyan-300 truncate">
                       {sk.category}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleDeleteSkill(sk.id)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10"
+                    aria-label={`Delete skill ${sk.name}`}
+                    className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -538,9 +585,9 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           <div className="space-y-6">
             <form
               onSubmit={handleAddProject}
-              className="rounded-2xl border border-white/15 bg-[#080c19]/90 p-6 space-y-4"
+              className="rounded-2xl studio-hairline bg-[#0d121a] p-6 space-y-4"
             >
-              <h3 className="text-base font-bold text-white">
+              <h3 className="text-base font-display font-bold text-white">
                 Add New Showcase Project
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -550,21 +597,21 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   value={newProjTitle}
                   onChange={(e) => setNewProjTitle(e.target.value)}
                   placeholder="Project Title *"
-                  className="rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
                 <input
                   type="text"
                   value={newProjSubtitle}
                   onChange={(e) => setNewProjSubtitle(e.target.value)}
                   placeholder="Subtitle (e.g., Multi-Agent RAG)"
-                  className="rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
                 <input
                   type="text"
                   value={newProjCategory}
                   onChange={(e) => setNewProjCategory(e.target.value)}
                   placeholder="Category"
-                  className="rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -573,14 +620,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   value={newProjTech}
                   onChange={(e) => setNewProjTech(e.target.value)}
                   placeholder="Comma-separated Tech Stack"
-                  className="rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
                 <input
                   type="text"
                   value={newProjGithub}
                   onChange={(e) => setNewProjGithub(e.target.value)}
                   placeholder="GitHub Repository URL"
-                  className="rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                  className="min-h-[42px] rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
                 />
               </div>
               <textarea
@@ -589,11 +636,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 value={newProjDesc}
                 onChange={(e) => setNewProjDesc(e.target.value)}
                 placeholder="Project overview & key architecture summary *"
-                className="w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2 text-xs text-white"
+                className="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 focus:outline-none px-3.5 py-2 text-xs text-white"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-xs font-semibold text-slate-950 transition"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Project to Portfolio</span>
@@ -604,10 +651,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               {portfolio.projects.map((p) => (
                 <div
                   key={p.id}
-                  className="rounded-2xl border border-white/10 bg-[#080c19]/85 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="rounded-2xl studio-hairline bg-[#0c1118] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
-                  <div>
-                    <div className="text-sm font-bold text-white">
+                  <div className="min-w-0">
+                    <div className="text-sm font-display font-bold text-white">
                       {p.title}{' '}
                       <span className="text-xs font-mono text-cyan-300">
                         ({p.subtitle})
@@ -620,7 +667,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   <div className="flex items-center gap-2 shrink-0">
                     <Link
                       to={`/projects/${p.slug}`}
-                      className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-cyan-300"
+                      className="px-3 min-h-[38px] inline-flex items-center rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-xs text-cyan-300"
                     >
                       View Page
                     </Link>
@@ -631,6 +678,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         onRefreshPortfolio();
                         notify(`Removed project "${p.title}"`);
                       }}
+                      aria-label={`Delete project ${p.title}`}
                       className="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -646,23 +694,24 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         {activeTab === 'contacts' && (
           <div className="space-y-4">
             {contacts.length === 0 ? (
-              <div className="rounded-2xl border border-white/10 bg-[#080c19]/90 p-8 text-center text-xs text-slate-400">
-                No contact form submissions recorded yet. Test the Contact section on the homepage!
+              <div className="rounded-2xl studio-hairline bg-[#0d121a] p-8 text-center text-xs text-slate-400">
+                No contact form submissions recorded yet. Test the Contact
+                section on the homepage!
               </div>
             ) : (
               contacts.map((c) => (
                 <div
                   key={c.id}
-                  className="rounded-2xl border border-white/10 bg-[#080c19]/90 p-5 space-y-2"
+                  className="rounded-2xl studio-hairline bg-[#0d121a] p-5 space-y-2"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-sm font-display font-bold text-white">
                       {c.subject}{' '}
                       <span className="text-xs font-mono text-cyan-300">
                         — from {c.name} ({c.email})
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-slate-400 tabular-numerals">
                       {new Date(c.created_at).toLocaleString()}
                     </span>
                   </div>
