@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-// "ThreeBackground" component that renders a dynamic 3D neural network background with animated nodes and connections, adapting to different sections of the portfolio website.
+
 interface ThreeBackgroundProps {
   activeSection?: string;
   sceneMode?: 'auto' | 'sphere' | 'lattice' | 'helix' | 'torus';
@@ -12,9 +12,6 @@ interface Node3D {
   x: number;
   y: number;
   z: number;
-  vx: number;
-  vy: number;
-  vz: number;
   size: number;
   colorIndex: number;
   phase: number;
@@ -27,16 +24,68 @@ interface PulsePacket {
   speed: number;
 }
 
-const SECTION_PALETTES: Record<string, [string, string, string]> = {
-  hero: ['#8b5cf6', '#06b6d4', '#a855f7'],
-  about: ['#06b6d4', '#8b5cf6', '#3b82f6'],
-  skills: ['#a855f7', '#06b6d4', '#10b981'],
-  experience: ['#3b82f6', '#8b5cf6', '#06b6d4'],
-  projects: ['#8b5cf6', '#ec4899', '#06b6d4'],
-  terminal: ['#10b981', '#06b6d4', '#8b5cf6'],
-  github: ['#06b6d4', '#3b82f6', '#8b5cf6'],
-  education: ['#a855f7', '#8b5cf6', '#06b6d4'],
-  contact: ['#8b5cf6', '#06b6d4', '#3b82f6'],
+interface SectionPalette {
+  nodes: [string, string, string];
+  lineRgb: string;
+  gridRgb: string;
+  pulse: string;
+}
+
+const SECTION_PALETTES: Record<string, SectionPalette> = {
+  hero: {
+    nodes: ['#10b981', '#22d3ee', '#fbbf24'],
+    lineRgb: '34, 211, 238',
+    gridRgb: '16, 185, 129',
+    pulse: '#34d399',
+  },
+  about: {
+    nodes: ['#22d3ee', '#10b981', '#38bdf8'],
+    lineRgb: '16, 185, 129',
+    gridRgb: '34, 211, 238',
+    pulse: '#22d3ee',
+  },
+  skills: {
+    nodes: ['#34d399', '#22d3ee', '#fbbf24'],
+    lineRgb: '16, 185, 129',
+    gridRgb: '56, 189, 248',
+    pulse: '#fbbf24',
+  },
+  experience: {
+    nodes: ['#38bdf8', '#10b981', '#22d3ee'],
+    lineRgb: '56, 189, 248',
+    gridRgb: '16, 185, 129',
+    pulse: '#38bdf8',
+  },
+  projects: {
+    nodes: ['#10b981', '#22d3ee', '#fbbf24'],
+    lineRgb: '34, 211, 238',
+    gridRgb: '251, 191, 36',
+    pulse: '#22d3ee',
+  },
+  terminal: {
+    nodes: ['#10b981', '#34d399', '#22d3ee'],
+    lineRgb: '16, 185, 129',
+    gridRgb: '16, 185, 129',
+    pulse: '#34d399',
+  },
+  github: {
+    nodes: ['#22d3ee', '#38bdf8', '#10b981'],
+    lineRgb: '56, 189, 248',
+    gridRgb: '34, 211, 238',
+    pulse: '#22d3ee',
+  },
+  education: {
+    nodes: ['#fbbf24', '#10b981', '#22d3ee'],
+    lineRgb: '251, 191, 36',
+    gridRgb: '16, 185, 129',
+    pulse: '#fbbf24',
+  },
+  contact: {
+    nodes: ['#10b981', '#22d3ee', '#38bdf8'],
+    lineRgb: '16, 185, 129',
+    gridRgb: '34, 211, 238',
+    pulse: '#34d399',
+  },
 };
 
 export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
@@ -77,16 +126,16 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
 
     const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const handleMouseMove = (e: MouseEvent) => {
+      if (prefersReducedMotion) return;
       mouse.targetX = (e.clientX / width - 0.5) * 2;
       mouse.targetY = (e.clientY / height - 0.5) * 2;
     };
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-    const NODE_COUNT = width < 768 ? 55 : 95;
+    const NODE_COUNT = width < 768 ? 54 : 92;
     const nodes: Node3D[] = [];
 
     for (let i = 0; i < NODE_COUNT; i++) {
-      // Fibonacci sphere distribution for initial 3D coordinates
       const phi = Math.acos(1 - (2 * (i + 0.5)) / NODE_COUNT);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
       const radius = 260 + (i % 5) * 45;
@@ -102,20 +151,17 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
         x: bx,
         y: by,
         z: bz,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        vz: (Math.random() - 0.5) * 0.35,
-        size: 1.8 + (i % 4) * 0.7,
+        size: 1.75 + (i % 4) * 0.65,
         colorIndex: i % 3,
         phase: Math.random() * Math.PI * 2,
       });
     }
 
-    const pulses: PulsePacket[] = Array.from({ length: 18 }, (_, idx) => ({
+    const pulses: PulsePacket[] = Array.from({ length: 16 }, (_, idx) => ({
       fromIdx: idx % NODE_COUNT,
       toIdx: (idx * 7 + 3) % NODE_COUNT,
       progress: Math.random(),
-      speed: 0.008 + (idx % 4) * 0.004,
+      speed: 0.008 + (idx % 4) * 0.0035,
     }));
 
     let time = 0;
@@ -174,7 +220,6 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
         return [x, y, z];
       }
 
-      // Default 3D Neural Fibonacci Sphere
       const node = nodes[i];
       const breathe = 1 + Math.sin(t * 1.3 + node.phase) * 0.08;
       return [
@@ -184,7 +229,7 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
       ];
     };
 
-    const render = () => {
+    const drawFrame = () => {
       if (!prefersReducedMotion) {
         time += 0.008;
       }
@@ -199,7 +244,7 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
 
       // Subtle 3D perspective horizon grid at bottom of screen
       ctx.save();
-      ctx.strokeStyle = 'rgba(139, 92, 246, 0.07)';
+      ctx.strokeStyle = `rgba(${palette.gridRgb}, 0.065)`;
       ctx.lineWidth = 1;
       const horizonY = height * 0.78;
       const gridLines = 14;
@@ -212,7 +257,7 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
         ctx.stroke();
       }
       for (let h = 0; h < 6; h++) {
-        const progress = ((h / 6 + (time * 0.4) % (1 / 6)) % 1);
+        const progress = (h / 6 + ((time * 0.4) % (1 / 6))) % 1;
         const yPos = horizonY + Math.pow(progress, 1.8) * (height - horizonY);
         ctx.beginPath();
         ctx.moveTo(0, yPos);
@@ -221,8 +266,8 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
       }
       ctx.restore();
 
-      const rotY = time * 0.45 + mouse.x * 0.55;
-      const rotX = Math.sin(time * 0.3) * 0.25 - mouse.y * 0.45;
+      const rotY = time * 0.42 + mouse.x * 0.52;
+      const rotX = Math.sin(time * 0.3) * 0.22 - mouse.y * 0.42;
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
       const cosX = Math.cos(rotX);
@@ -247,12 +292,10 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
           sceneModeRef.current
         );
 
-        // Smooth morphing interpolation between 3D formations
-        node.x += (tx - node.x) * 0.05;
-        node.y += (ty - node.y) * 0.05;
-        node.z += (tz - node.z) * 0.05;
+        node.x += (tx - node.x) * 0.055;
+        node.y += (ty - node.y) * 0.055;
+        node.z += (tz - node.z) * 0.055;
 
-        // 3D rotation matrix around Y then X
         const x1 = node.x * cosY - node.z * sinY;
         const z1 = node.z * cosY + node.x * sinY;
         const y1 = node.y * cosX - z1 * sinX;
@@ -266,14 +309,14 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
           sy: height / 2 + y1 * scale,
           scale,
           z: z2,
-          color: palette[node.colorIndex],
+          color: palette.nodes[node.colorIndex],
           size: node.size,
         });
       }
 
       // Draw 3D synaptic connections between nearby nodes
-      const maxDistSq = width < 768 ? 130 * 130 : 165 * 165;
-      ctx.lineWidth = 0.85;
+      const maxDistSq = width < 768 ? 128 * 128 : 162 * 162;
+      ctx.lineWidth = 0.8;
       for (let i = 0; i < NODE_COUNT; i++) {
         const p1 = projected[i];
         if (p1.scale <= 0.15) continue;
@@ -284,8 +327,9 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
           const dy = p1.sy - p2.sy;
           const distSq = dx * dx + dy * dy;
           if (distSq < maxDistSq) {
-            const alpha = (1 - distSq / maxDistSq) * 0.22 * Math.min(p1.scale, p2.scale);
-            ctx.strokeStyle = `rgba(139, 92, 246, ${alpha.toFixed(3)})`;
+            const alpha =
+              (1 - distSq / maxDistSq) * 0.19 * Math.min(p1.scale, p2.scale);
+            ctx.strokeStyle = `rgba(${palette.lineRgb}, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(p1.sx, p1.sy);
             ctx.lineTo(p2.sx, p2.sy);
@@ -310,41 +354,51 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
           const px = a.sx + (b.sx - a.sx) * pulse.progress;
           const py = a.sy + (b.sy - a.sy) * pulse.progress;
           ctx.beginPath();
-          ctx.fillStyle = '#06b6d4';
-          ctx.arc(px, py, 2.2 * ((a.scale + b.scale) * 0.5), 0, Math.PI * 2);
+          ctx.fillStyle = palette.pulse;
+          ctx.arc(px, py, 2.0 * ((a.scale + b.scale) * 0.5), 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Draw 3D nodes sorted back-to-front
+      // Draw 3D nodes
       for (let i = 0; i < NODE_COUNT; i++) {
         const p = projected[i];
         if (p.scale <= 0.15) continue;
-        const r = Math.max(1, p.size * p.scale * 1.35);
+        const r = Math.max(1, p.size * p.scale * 1.3);
 
         ctx.beginPath();
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = Math.min(0.85, p.scale * 0.75);
+        ctx.globalAlpha = Math.min(0.82, p.scale * 0.72);
         ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
         ctx.fill();
 
-        if (i % 5 === 0) {
+        if (i % 6 === 0) {
           ctx.beginPath();
           ctx.strokeStyle = p.color;
-          ctx.globalAlpha = Math.min(0.3, p.scale * 0.25);
-          ctx.arc(p.sx, p.sy, r * 2.6, 0, Math.PI * 2);
+          ctx.globalAlpha = Math.min(0.26, p.scale * 0.22);
+          ctx.arc(p.sx, p.sy, r * 2.5, 0, Math.PI * 2);
           ctx.stroke();
         }
       }
       ctx.globalAlpha = 1;
-
-      animId = requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
+    const render = () => {
+      if (!document.hidden) {
+        drawFrame();
+      }
+      if (!prefersReducedMotion) {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    drawFrame();
+    if (!prefersReducedMotion) {
+      animId = requestAnimationFrame(render);
+    }
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
     };
@@ -355,10 +409,9 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Ambient radial depth glows */}
-      <div className="absolute -top-48 -left-48 w-[38rem] h-[38rem] rounded-full bg-violet-600/12 blur-[140px]" />
-      <div className="absolute top-1/3 -right-48 w-[34rem] h-[34rem] rounded-full bg-cyan-500/10 blur-[140px]" />
-      <div className="absolute -bottom-48 left-1/3 w-[36rem] h-[36rem] rounded-full bg-purple-600/10 blur-[150px]" />
+      {/* Whisper-soft calibrated studio ambient orbs (max 2, low alpha) */}
+      <div className="absolute -top-56 -left-48 w-[38rem] h-[38rem] rounded-full bg-emerald-500/[0.06] blur-[140px]" />
+      <div className="absolute top-1/4 -right-48 w-[34rem] h-[34rem] rounded-full bg-cyan-400/[0.055] blur-[140px]" />
       <canvas ref={canvasRef} className="w-full h-full block opacity-85" />
     </div>
   );
