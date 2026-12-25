@@ -106,8 +106,8 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
 
       {/* Selected Node Telemetry Inspector */}
       {selectedNode && (
-        <div className="mt-5 rounded-xl bg-[#05070b] border border-white/[0.09] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="min-w-0">
+        <div className="mt-5 rounded-xl bg-[#05070b] border border-white/[0.09] p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div className="lg:col-span-5 min-w-0">
             <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 mb-1">
               <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               <span>
@@ -122,7 +122,7 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="lg:col-span-7 flex flex-wrap gap-2">
             {connectedEdges.map((edge, idx) => {
               const sourceLabel =
                 nodes.find((n) => n.id === edge.source)?.label || edge.source;
