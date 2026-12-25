@@ -73,6 +73,7 @@ export interface Project {
   challenges: string[];
   future_improvements: string[];
   github_url?: string;
+  live_url?: string | null;
   disclaimer?: string | null;
   accent_color: string;
   featured: boolean;
