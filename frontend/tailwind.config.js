@@ -5,23 +5,38 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'Manrope', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        display: ['var(--font-display)', '"Space Grotesk"', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', '"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['var(--font-mono)', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        obsidian: '#05060b',
-        navy: '#0b0f1d',
-        electric: '#8b5cf6',
-        cyanAccent: '#06b6d4',
+        obsidian: '#07090d',
+        obsidianElevated: '#0d1219',
+        obsidianCard: '#111722',
+        emeraldAccent: '#10b981',
+        cyanAccent: '#22d3ee',
+        brassAccent: '#fbbf24',
+      },
+      opacity: {
+        12: '0.12',
+        14: '0.14',
+        88: '0.88',
+        98: '0.98',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float-slow': 'float 6s ease-in-out infinite',
+        'float-slow': 'float3d 6s ease-in-out infinite',
+        'spin-slow': 'spin 28s linear infinite',
+        'spin-reverse-slow': 'spin-reverse 32s linear infinite',
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+        float3d: {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+          '50%': { transform: 'translate3d(0, -5px, 12px)' },
+        },
+        'spin-reverse': {
+          from: { transform: 'rotate(360deg)' },
+          to: { transform: 'rotate(0deg)' },
         },
       },
     },
