@@ -3,6 +3,7 @@ import { Terminal as TerminalIcon, Play, RotateCcw } from 'lucide-react';
 import { PortfolioData } from '../types/portfolio';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import { Section3DBackdrop } from '../components/Section3DBackdrop';
+
 interface TerminalSectionProps {
   portfolio: PortfolioData;
 }
@@ -41,7 +42,7 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
         '  help            Show all available commands\n' +
         '  about           Display professional identity & summary\n' +
         '  skills          Output categorized programming, AI, GenAI, backend & cloud skills\n' +
-        '  projects        List the 5 flagship AI & Data Science projects with GitHub URLs\n' +
+        '  projects        List the flagship AI & Data Science projects with GitHub URLs\n' +
         '  experience      Display Data Science Internship at EduSkills (AICTE & Siemens)\n' +
         '  education       Display B.Tech degree at MIT ADT University, Pune\n' +
         '  certifications  List all 6 verified certifications & verification link\n' +
@@ -56,7 +57,9 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
   const [historyIdx, setHistoryIdx] = useState<number>(-1);
   const outputContainerRef = useRef<HTMLDivElement | null>(null);
 
-  const runLocalCommand = (rawCmd: string): { output: string; isError?: boolean } => {
+  const runLocalCommand = (
+    rawCmd: string
+  ): { output: string; isError?: boolean } => {
     const cmd = rawCmd.trim().toLowerCase().split(/\s+/)[0] || 'help';
     const { profile, skills, projects, experiences, certifications } = portfolio;
 
@@ -68,7 +71,7 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
             '  help            Display available terminal commands\n' +
             '  about           Display Saurav Kumar biography & technical focus\n' +
             '  skills          Output categorized programming, AI, backend & cloud skills\n' +
-            '  projects        Display all 5 flagship AI & ML projects\n' +
+            '  projects        Display all flagship AI & ML projects\n' +
             '  experience      Show Data Science Internship (EduSkills / AICTE & Siemens)\n' +
             '  education       Show B.Tech at MIT ADT University, Pune (2024–2028)\n' +
             '  certifications  Display 6 verified AI, ML & Power BI certifications\n' +
@@ -95,7 +98,9 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
           grouped[s.category].push(s.name);
         }
         const out = Object.entries(grouped)
-          .map(([cat, names]) => `[${cat.toUpperCase()}]\n  ${names.join(', ')}`)
+          .map(
+            ([cat, names]) => `[${cat.toUpperCase()}]\n  ${names.join(', ')}`
+          )
           .join('\n\n');
         return { output: out };
       }
@@ -237,21 +242,21 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-300 mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs font-mono text-emerald-300 mb-3">
             <span>05 // INTERACTIVE AI DEVELOPER TERMINAL</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="font-display-section font-bold text-white">
             Query My Portfolio via{' '}
-            <span className="bg-gradient-to-r from-emerald-400 via-cyan-300 to-violet-400 bg-clip-text text-transparent">
-              CLI Command Shell
-            </span>
+            <span className="section-gradient-text">CLI Command Shell</span>
           </h2>
-          <p className="text-sm text-slate-400 mt-2">
-            Execute real commands (<code className="text-cyan-300 font-mono">skills</code>,{' '}
+          <p className="text-sm text-slate-400 mt-2 prose-measure">
+            Execute real commands (
+            <code className="text-emerald-300 font-mono">skills</code>,{' '}
             <code className="text-cyan-300 font-mono">projects</code>,{' '}
-            <code className="text-cyan-300 font-mono">experience</code>,{' '}
+            <code className="text-emerald-300 font-mono">experience</code>,{' '}
             <code className="text-cyan-300 font-mono">certifications</code>,{' '}
-            <code className="text-cyan-300 font-mono">contact</code>) or click any shortcut below.
+            <code className="text-emerald-300 font-mono">contact</code>) or
+            click any shortcut below.
           </p>
         </div>
 
@@ -262,9 +267,9 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
               key={cmd}
               type="button"
               onClick={() => executeCommand(cmd)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/40 text-xs font-mono text-cyan-300 transition"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-[#0d121a] hover:bg-emerald-500/15 border border-white/[0.09] hover:border-emerald-400/40 text-xs font-mono text-cyan-300 transition"
             >
-              <Play className="w-3 h-3 text-emerald-400" />
+              <Play className="w-3 h-3 text-emerald-400 shrink-0" />
               <span>{cmd}</span>
             </button>
           ))}
@@ -273,30 +278,38 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
         {/* 3D Terminal Window */}
         <Tilt3DCard
           intensity={5}
+          pedestal
           glowColor="rgba(16, 185, 129, 0.2)"
           className="rounded-2xl"
         >
-          <div className="rounded-2xl border border-white/15 bg-[#050811]/95 backdrop-blur-2xl shadow-[0_25px_80px_rgba(0,0,0,0.85)] overflow-hidden font-mono">
+          <div className="rounded-2xl studio-hairline bg-[#06090e] shadow-[0_25px_80px_rgba(0,0,0,0.85)] overflow-hidden font-mono">
             {/* Terminal Title Bar */}
-            <div className="px-4 py-3 border-b border-white/10 bg-[#090d1b] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                <span className="ml-2 text-xs text-slate-300 flex items-center gap-1.5">
-                  <TerminalIcon className="w-3.5 h-3.5 text-emerald-400" />
-                  visitor@saurav-portfolio: ~ (zsh)
+            <div className="px-4 py-3 border-b border-white/[0.08] bg-[#0c1118] flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-3 h-3 rounded-full bg-rose-400/80 shrink-0" />
+                <span className="w-3 h-3 rounded-full bg-amber-400/80 shrink-0" />
+                <span className="w-3 h-3 rounded-full bg-emerald-400/85 shrink-0" />
+                <span className="ml-2 text-xs text-slate-300 flex items-center gap-1.5 truncate">
+                  <TerminalIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span className="truncate">
+                    visitor@saurav-portfolio: ~ (zsh)
+                  </span>
                 </span>
               </div>
 
-              <button
-                type="button"
-                onClick={() => executeCommand('clear')}
-                className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white transition"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Clear</span>
-              </button>
+              <div className="flex items-center gap-3 shrink-0">
+                <span className="hidden sm:inline text-[11px] text-slate-500 tabular-numerals">
+                  {cmdHistory.length} cmds
+                </span>
+                <button
+                  type="button"
+                  onClick={() => executeCommand('clear')}
+                  className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white transition"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Clear</span>
+                </button>
+              </div>
             </div>
 
             {/* Terminal Output History */}
@@ -316,7 +329,7 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
                     className={`whitespace-pre-wrap leading-relaxed pl-3 border-l-2 ${
                       entry.isError
                         ? 'text-rose-400 border-rose-500/40'
-                        : 'text-slate-300 border-cyan-500/40'
+                        : 'text-slate-300 border-emerald-400/40'
                     }`}
                   >
                     {entry.output}
@@ -342,9 +355,9 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
                   onKeyDown={handleKeyDown}
                   placeholder="Type a command (e.g., skills, projects, about)..."
                   aria-label="Terminal command input"
-                  className="flex-1 bg-transparent text-white focus:outline-none placeholder:text-slate-600"
+                  className="flex-1 min-w-0 bg-transparent text-white focus:outline-none placeholder:text-slate-600"
                 />
-                <span className="w-2 h-4 bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-4 bg-emerald-400 animate-pulse shrink-0" />
               </form>
             </div>
           </div>
