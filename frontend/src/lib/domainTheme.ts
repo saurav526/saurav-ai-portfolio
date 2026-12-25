@@ -79,13 +79,27 @@ export const DOMAIN_THEMES: Record<string, DomainTheme> = {
     accentHex: '#38bdf8',
     ringAccent: 'border-sky-400/40',
   },
+  commerce: {
+    key: 'commerce',
+    stageGradient: 'from-[#1a1109] via-[#0e1218] to-[#07090e]',
+    spotGlow: 'bg-orange-400/15',
+    pillTint: 'bg-orange-500/12 text-orange-200 border-orange-400/35',
+    accentText: 'text-orange-300',
+    borderHover: 'hover:border-orange-400/40',
+    glareColor: 'rgba(251, 146, 60, 0.22)',
+    accentHex: '#fb923c',
+    ringAccent: 'border-orange-400/40',
+  },
 };
 
 export function getProjectTheme(project: Project): DomainTheme {
   const cat = project.category.toLowerCase();
   const slug = project.slug.toLowerCase();
 
-  if (slug.includes('expense') || cat.includes('tool') && !slug.includes('banking')) {
+  if (slug.includes('shopmind')) {
+    return DOMAIN_THEMES.commerce;
+  }
+  if (slug.includes('expense') || (cat.includes('tool') && !slug.includes('banking'))) {
     return DOMAIN_THEMES.cobalt;
   }
   if (cat.includes('mcp') || slug.includes('banking')) {
