@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Code2,
   Cpu,
+  ExternalLink,
   Github,
   Lightbulb,
   Play,
@@ -33,6 +34,13 @@ const SIMULATION_OUTPUTS: Record<string, string[]> = {
     '[3/5] PII Vault -> Tokenized account/card identifiers prior to Coordinator LLM intent routing.',
     '[4/5] Specialist Agent -> Dispatched typed JSON-RPC `tools/call` to isolated Banking MCP server.',
     '[5/5] LLMOps Trace -> Recorded span, latency, token budget & 16-scenario eval readiness.',
+  ],
+  'shopmind-ai-rag-intelligent-shopping-assistant': [
+    '[1/5] OWASP LLM01 Security Gate -> Verified zero prompt-injection / SQLi payloads & merged multi-turn budget constraint.',
+    '[2/5] Hybrid Retrieval -> Executed 384-D FAISS semantic search (with TF-IDF L2 fallback) + Okapi BM25 across 114 products.',
+    '[3/5] RRF + Cross-Feature Reranker -> Fused top-k results in <10ms and wrapped context in <UNTRUSTED_PRODUCT_EVIDENCE> tags.',
+    '[4/5] LangGraph 8-Tool Agent -> Invoked `search_products` / `compare_products` and streamed grounded Google Gemini verdict.',
+    '[5/5] Hallucination Verifier -> Confirmed cited Product IDs (`PROD-LAP-004`, `PROD-AUD-001`) exist in catalog with 99.95% faithfulness.',
   ],
   'clinical-risk-patient-outcome-intelligence-system': [
     '[1/5] Validating 5,000-record synthetic clinical dataset (30 features: vitals, labs, comorbidities)... OK',
@@ -151,6 +159,17 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               Case Study {String(project.display_order).padStart(2, '0')} /{' '}
               {String(portfolio.projects.length).padStart(2, '0')}
             </span>
+            {project.live_url && (
+              <a
+                href={project.live_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-semibold text-emerald-200 transition"
+              >
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <span>Open Live Vercel App</span>
+              </a>
+            )}
             {project.github_url && (
               <a
                 href={project.github_url}
