@@ -15,18 +15,28 @@ import {
 import { asset } from '../lib/asset';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
-const STORAGE_KEY = 'saurav_portfolio_state_v2';
+const STORAGE_KEY = 'saurav_portfolio_state_v3';
 const CONTACTS_STORAGE_KEY = 'saurav_portfolio_contacts_v2';
 
 /* --------------------------------------------------
    PORTFOLIO DATA HELPERS
 -------------------------------------------------- */
 
-// Ensures that all default projects are available.
-// Missing default projects are added without duplicating existing projects.
-
+// Ensures that all default projects are available and synced in display order.
 function ensureDefaultProjects(data: PortfolioData): PortfolioData {
-  const existingProjects = data.projects || [];
+  const defaultBySlug = new Map(
+    INITIAL_PORTFOLIO_DATA.projects.map((project) => [project.slug, project])
+  );
+
+  const existingProjects = (data.projects || []).map((project) => {
+    const def = defaultBySlug.get(project.slug);
+    if (!def) return project;
+    return {
+      ...project,
+      display_order: def.display_order,
+      live_url: project.live_url ?? def.live_url ?? null,
+    };
+  });
 
   const existingSlugs = new Set(
     existingProjects.map((project) => project.slug)
@@ -574,6 +584,10 @@ export function generateLocalAssistantAnswer(
 
       let reply = `**${p.title}** (*${p.subtitle}*)\n\n**Overview:** ${p.overview}\n\n**Key Features:**\n${features}\n\n**Tech Stack:** ${p.tech_stack.join(', ')}\n\n**GitHub Repository:** ${p.github_url}`;
 
+      if (p.live_url) {
+        reply += `\n**Live Deployment:** ${p.live_url}`;
+      }
+
       if (p.disclaimer) {
         reply += `\n\n*Note: ${p.disclaimer}*`;
       }
@@ -604,6 +618,8 @@ export function generateLocalAssistantAnswer(
       'portfolio',
       'mcp',
       'rag',
+      'shopmind',
+      'shopping',
       'clinical',
       'opspilot',
       'cyber',
