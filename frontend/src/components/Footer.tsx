@@ -85,6 +85,14 @@ export const Footer: React.FC<FooterProps> = ({ profile }) => {
               </li>
               <li>
                 <Link
+                  to="/projects/shopmind-ai-rag-intelligent-shopping-assistant"
+                  className="hover:text-cyan-300 transition inline-block py-0.5"
+                >
+                  ShopMind AI — Shopping RAG Copilot
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/projects/clinical-risk-patient-outcome-intelligence-system"
                   className="hover:text-cyan-300 transition inline-block py-0.5"
                 >
