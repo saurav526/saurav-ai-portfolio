@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -15,6 +15,7 @@ import { Project } from '../types/portfolio';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import { ArchitectureDiagram } from '../components/ArchitectureDiagram';
 import { Section3DBackdrop } from '../components/Section3DBackdrop';
+import { getProjectTheme } from '../lib/domainTheme';
 
 interface ProjectsSectionProps {
   projects: Project[];
@@ -25,12 +26,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [expandedArchSlug, setExpandedArchSlug] = useState<string | null>(null);
+  const prefersReduced = useReducedMotion();
 
-  // Always display projects according to their configured display order.
   const sortedProjects = useMemo(() => {
-    return [...projects].sort(
-      (a, b) => a.display_order - b.display_order
-    );
+    return [...projects].sort((a, b) => a.display_order - b.display_order);
   }, [projects]);
 
   const categories = useMemo(() => {
@@ -57,40 +56,55 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-xs font-mono text-cyan-300 mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-xs font-mono text-cyan-300 mb-3">
               <span>04 // FLAGSHIP ENGINEERING SYSTEMS</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="font-display-section font-bold text-white">
               End-to-End{' '}
-              <span className="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
-                AI, ML, RAG & Agentic Case Studies
+              <span className="hero-gradient-text">
+                AI, ML, RAG &amp; Agentic Case Studies
               </span>
             </h2>
 
-            <p className="text-sm text-slate-400 mt-2">
-              Every project includes problem formulation, system architecture
-              diagrams, technical workflows, and GitHub source repositories.
+            <p className="text-sm text-slate-400 mt-2 prose-measure">
+              Every project includes problem formulation, interactive system
+              architecture diagrams, technical workflows, and GitHub source
+              repositories.
             </p>
           </div>
 
-          {/* Category Filters */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={selectedCategory === category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-medium transition ${
-                  selectedCategory === category
-                    ? 'bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]'
-                    : 'bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-slate-300'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+          {/* Category Filters with Shared layoutId Pill */}
+          <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[#0c1118] border border-white/[0.08]">
+            {categories.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`relative px-3.5 min-h-[38px] rounded-xl text-xs font-medium transition-colors duration-150 ${
+                    active
+                      ? 'text-slate-950 font-semibold'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="project-category-pill"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 320,
+                        damping: 28,
+                      }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 shadow-[0_0_16px_rgba(16,185,129,0.28)]"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -98,192 +112,242 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         <div className="space-y-10">
           {filteredProjects.map((project, index) => {
             const isArchOpen = expandedArchSlug === project.slug;
+            const theme = getProjectTheme(project);
 
             return (
               <motion.div
                 key={project.slug}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.45, delay: index * 0.05 }}
+                initial={
+                  prefersReduced
+                    ? false
+                    : {
+                        opacity: 0,
+                        y: 18,
+                        clipPath: 'inset(4% 0% 0% 0% round 24px)',
+                      }
+                }
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  clipPath: 'inset(0% 0% 0% 0% round 24px)',
+                }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{
+                  duration: 0.42,
+                  delay: Math.min(index * 0.04, 0.2),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               >
                 <Tilt3DCard
-                  intensity={5}
-                  glowColor={`${project.accent_color}33`}
+                  intensity={5.5}
+                  pedestal
+                  glowColor={theme.glareColor}
                   className="rounded-3xl"
                 >
-                  <div className="rounded-3xl border border-white/15 bg-gradient-to-b from-[#0a0f20]/95 via-[#070a15]/95 to-[#05070e]/95 p-6 sm:p-8 lg:p-10 backdrop-blur-2xl shadow-[0_20px_70px_rgba(0,0,0,0.75)]">
-                    {/* Top Meta Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span
-                          className="px-3 py-1 rounded-full text-xs font-mono font-semibold border"
-                          style={{
-                            backgroundColor: `${project.accent_color}20`,
-                            borderColor: `${project.accent_color}60`,
-                            color: '#e2e8f0',
-                          }}
-                        >
-                          PROJECT {String(project.display_order).padStart(2, '0')}{' '}
-                          // {project.category}
-                        </span>
+                  <div
+                    className={`relative rounded-3xl studio-hairline bg-gradient-to-br ${theme.stageGradient} p-6 sm:p-8 lg:p-10 shadow-[0_24px_70px_rgba(0,0,0,0.75)] overflow-hidden`}
+                  >
+                    {/* Directional Overhead Studio Glow + Watermark */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -top-24 right-8 w-72 h-52 rounded-full ${theme.spotGlow} blur-3xl`}
+                    />
+                    <Workflow
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-8 -bottom-8 w-52 h-52 -rotate-12 opacity-[0.04] text-white"
+                    />
 
-                        <span className="text-xs font-mono text-cyan-300">
-                          {project.subtitle}
-                        </span>
+                    <div className="relative z-10">
+                      {/* Top Meta Bar */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                          <span
+                            className={`px-3 py-1 rounded-full text-xs font-mono font-semibold border tabular-numerals ${theme.pillTint}`}
+                          >
+                            PROJECT{' '}
+                            {String(project.display_order).padStart(2, '0')} //{' '}
+                            {project.category}
+                          </span>
+
+                          <span
+                            className={`text-xs font-mono ${theme.accentText} truncate`}
+                          >
+                            {project.subtitle}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          {project.github_url && (
+                            <a
+                              href={project.github_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3.5 min-h-[42px] rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/15 text-xs font-medium text-slate-200 transition"
+                            >
+                              <Github
+                                className={`w-4 h-4 ${theme.accentText} shrink-0`}
+                              />
+                              <span>GitHub Repository</span>
+                              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                            </a>
+                          )}
+
+                          <Link
+                            to={`/projects/${project.slug}`}
+                            className="inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-xs font-semibold text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.28)] transition"
+                          >
+                            <span>Full Architecture &amp; Case Study</span>
+                            <ArrowUpRight className="w-4 h-4 shrink-0" />
+                          </Link>
+                        </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        {project.github_url && (
-                          <a
-                            href={project.github_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-xs font-medium text-slate-200 transition"
-                          >
-                            <Github className="w-4 h-4 text-violet-400" />
-                            <span>GitHub Repository</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        )}
+                      {/* Title & Overview */}
+                      <h3 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight mb-3">
+                        {project.title}
+                      </h3>
+
+                      <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 max-w-5xl">
+                        {project.overview}
+                      </p>
+
+                      {/* Disclaimer */}
+                      {project.disclaimer && (
+                        <div className="mb-6 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 flex items-start gap-3">
+                          <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                          <p className="text-xs text-amber-100/90 leading-relaxed">
+                            {project.disclaimer}
+                          </p>
+                        </div>
+                      )}
+
+                      {/* Problem, Solution & Features */}
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-7">
+                        <div className="lg:col-span-5 space-y-4 min-w-0">
+                          <div className="rounded-2xl border border-white/[0.09] bg-[#070a0f]/75 p-4">
+                            <div
+                              className={`text-xs font-mono uppercase tracking-wider ${theme.accentText} mb-1.5 flex items-center gap-1.5`}
+                            >
+                              <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                              Problem Statement
+                            </div>
+
+                            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                              {project.problem_statement}
+                            </p>
+                          </div>
+
+                          <div className="rounded-2xl border border-white/[0.09] bg-[#070a0f]/75 p-4">
+                            <div className="text-xs font-mono uppercase tracking-wider text-cyan-300 mb-1.5 flex items-center gap-1.5">
+                              <Workflow className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                              Proposed Solution
+                            </div>
+
+                            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                              {project.proposed_solution}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="lg:col-span-7 rounded-2xl border border-white/[0.09] bg-[#070a0f]/75 p-5 flex flex-col justify-between min-w-0">
+                          <div>
+                            <div className="text-xs font-mono uppercase tracking-wider text-emerald-300 mb-3 flex items-center gap-1.5">
+                              <Cpu className="w-3.5 h-3.5 shrink-0" />
+                              Key Engineering Features &amp; Capabilities
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                              {project.key_features.map((feature, i) => (
+                                <div
+                                  key={i}
+                                  className="flex items-start gap-2 text-xs text-slate-200 leading-relaxed"
+                                >
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                                  <span>{feature}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Technology Stack */}
+                          <div className="mt-5 pt-4 border-t border-white/[0.08]">
+                            <div className="text-[11px] font-mono text-slate-400 mb-2">
+                              TECHNOLOGY STACK:
+                            </div>
+
+                            <div className="flex flex-wrap gap-1.5">
+                              {project.tech_stack.map((tech) => (
+                                <span
+                                  key={tech}
+                                  className={`px-2.5 py-1 rounded-lg border text-xs font-mono ${theme.pillTint}`}
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Architecture Diagram Toggle */}
+                      <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                        <button
+                          type="button"
+                          aria-expanded={isArchOpen}
+                          onClick={() =>
+                            setExpandedArchSlug(
+                              isArchOpen ? null : project.slug
+                            )
+                          }
+                          className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs font-mono text-cyan-300 transition"
+                        >
+                          <Layers className="w-4 h-4 text-emerald-400 shrink-0" />
+
+                          <span>
+                            {isArchOpen
+                              ? 'Hide Interactive Architecture Diagram'
+                              : 'Inspect Interactive System Architecture Diagram'}
+                          </span>
+                        </button>
 
                         <Link
                           to={`/projects/${project.slug}`}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-xs font-semibold text-white shadow-[0_0_20px_rgba(139,92,246,0.4)] transition"
+                          className={`text-xs font-mono ${theme.accentText} hover:text-white inline-flex items-center gap-1 transition min-w-0`}
                         >
-                          <span>Full Architecture & Case Study</span>
-                          <ArrowUpRight className="w-4 h-4" />
+                          <span className="truncate">
+                            Open Dedicated Case Study (/projects/{project.slug})
+                          </span>
+                          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                         </Link>
                       </div>
+
+                      <AnimatePresence>
+                        {isArchOpen && (
+                          <motion.div
+                            initial={
+                              prefersReduced
+                                ? false
+                                : { opacity: 0, y: -8 }
+                            }
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={
+                              prefersReduced ? undefined : { opacity: 0, y: -6 }
+                            }
+                            transition={{
+                              duration: 0.24,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="mt-5"
+                          >
+                            <ArchitectureDiagram
+                              nodes={project.architecture_nodes}
+                              edges={project.architecture_edges}
+                              accentColor={theme.accentHex}
+                            />
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
-
-                    {/* Title & Overview */}
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                      {project.overview}
-                    </p>
-
-                    {/* Disclaimer */}
-                    {project.disclaimer && (
-                      <div className="mb-6 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 flex items-start gap-3">
-                        <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-                        <p className="text-xs text-amber-100/90 leading-relaxed">
-                          {project.disclaimer}
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Problem, Solution & Features */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-7">
-                      <div className="lg:col-span-5 space-y-4">
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-                          <div className="text-xs font-mono uppercase tracking-wider text-violet-300 mb-1.5 flex items-center gap-1.5">
-                            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                            Problem Statement
-                          </div>
-
-                          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            {project.problem_statement}
-                          </p>
-                        </div>
-
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-                          <div className="text-xs font-mono uppercase tracking-wider text-cyan-300 mb-1.5 flex items-center gap-1.5">
-                            <Workflow className="w-3.5 h-3.5 text-violet-400" />
-                            Proposed Solution
-                          </div>
-
-                          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            {project.proposed_solution}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="lg:col-span-7 rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between">
-                        <div>
-                          <div className="text-xs font-mono uppercase tracking-wider text-emerald-300 mb-3 flex items-center gap-1.5">
-                            <Cpu className="w-3.5 h-3.5" />
-                            Key Engineering Features & Capabilities
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            {project.key_features.map((feature, i) => (
-                              <div
-                                key={i}
-                                className="flex items-start gap-2 text-xs text-slate-200 leading-relaxed"
-                              >
-                                <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                                <span>{feature}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Technology Stack */}
-                        <div className="mt-5 pt-4 border-t border-white/10">
-                          <div className="text-[11px] font-mono text-slate-400 mb-2">
-                            TECHNOLOGY STACK:
-                          </div>
-
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.tech_stack.map((tech) => (
-                              <span
-                                key={tech}
-                                className="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/30 text-xs font-mono text-cyan-200"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Architecture Diagram Toggle */}
-                    <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        aria-expanded={isArchOpen}
-                        onClick={() =>
-                          setExpandedArchSlug(
-                            isArchOpen ? null : project.slug
-                          )
-                        }
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs font-mono text-cyan-300 transition"
-                      >
-                        <Layers className="w-4 h-4 text-violet-400" />
-
-                        <span>
-                          {isArchOpen
-                            ? 'Hide Interactive Architecture Diagram'
-                            : 'Inspect Interactive System Architecture Diagram'}
-                        </span>
-                      </button>
-
-                      <Link
-                        to={`/projects/${project.slug}`}
-                        className="text-xs font-mono text-violet-300 hover:text-cyan-300 inline-flex items-center gap-1"
-                      >
-                        <span>
-                          Open Dedicated Case Study Page (/projects/
-                          {project.slug})
-                        </span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-
-                    {isArchOpen && (
-                      <div className="mt-5">
-                        <ArchitectureDiagram
-                          nodes={project.architecture_nodes}
-                          edges={project.architecture_edges}
-                          accentColor={project.accent_color}
-                        />
-                      </div>
-                    )}
                   </div>
                 </Tilt3DCard>
               </motion.div>
@@ -292,7 +356,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         </div>
 
         {filteredProjects.length === 0 && (
-          <div className="text-center py-12 rounded-2xl border border-white/10 bg-white/[0.02]">
+          <div className="text-center py-12 rounded-2xl border border-white/10 bg-[#0c1118]">
             <Layers className="w-8 h-8 text-slate-500 mx-auto mb-2" />
             <p className="text-sm text-slate-300">
               No projects found in this category.
@@ -300,7 +364,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <button
               type="button"
               onClick={() => setSelectedCategory('All')}
-              className="mt-3 text-xs text-cyan-300 hover:text-violet-300 transition"
+              className="mt-3 text-xs font-mono text-cyan-300 hover:text-emerald-300 transition"
             >
               Show all projects
             </button>
