@@ -30,7 +30,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           }
         }
       },
-      { threshold: 0.28 }
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
     );
 
     sections.forEach((sec) => observer.observe(sec));
