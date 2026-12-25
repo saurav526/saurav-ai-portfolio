@@ -380,9 +380,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>
-                      <div className="depth-z-lg absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-[#090d14]/95 border border-cyan-400/45 text-[11px] font-mono text-cyan-200 shadow-lg flex items-center gap-1.5 backdrop-blur-md">
-                        <BrainCircuit className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>Saurav Kumar • AI Architect</span>
+                      <div className="absolute -bottom-3.5 inset-x-0 flex justify-center pointer-events-none preserve-3d">
+                        <div className="depth-z-lg whitespace-nowrap px-3.5 py-1 rounded-full bg-[#090d14]/95 border border-cyan-400/45 text-[11px] font-mono text-cyan-200 shadow-lg flex items-center gap-1.5 backdrop-blur-md">
+                          <BrainCircuit className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <span>Saurav Kumar • AI Architect</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -423,12 +425,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </div>
 
                   {/* Bottom Live Pipeline Telemetry Bar */}
-                  <div className="w-full mt-4 pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                  <div className="w-full mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[10.5px] font-mono text-slate-400">
                     <span className="flex items-center gap-1.5 text-emerald-300 min-w-0">
                       <Cpu className="w-3.5 h-3.5 shrink-0" />
                       <span className="truncate">{currentNode.detail}</span>
                     </span>
-                    <span className="text-cyan-300 shrink-0 tabular-numerals">
+                    <span className="text-cyan-300 shrink-0 whitespace-nowrap tabular-numerals">
                       SHAP • RAG • MCP
                     </span>
                   </div>
