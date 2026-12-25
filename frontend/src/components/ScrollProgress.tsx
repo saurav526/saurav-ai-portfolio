@@ -9,7 +9,7 @@ export const ScrollProgress: React.FC = () => {
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight > 0) {
-        setProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
+        setProgress(Math.min(1, Math.max(0, scrollTop / docHeight)));
       }
     };
     window.addEventListener('scroll', updateScroll, { passive: true });
@@ -18,12 +18,14 @@ export const ScrollProgress: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-0.5 z-[60] bg-transparent pointer-events-none">
+    <div
+      className="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-transparent pointer-events-none"
+      aria-hidden="true"
+    >
       <div
-        className="h-full bg-gradient-to-r from-violet-500 via-purple-500 to-cyan-400 shadow-[0_0_12px_#06b6d4]"
-        style={{ width: `${progress}%` }}
+        className="h-full w-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300 shadow-[0_0_10px_rgba(34,211,238,0.6)] origin-left will-change-transform"
+        style={{ transform: `scaleX(${progress})` }}
       />
     </div>
   );
 };
-// "ScrollProgress" component that displays a progress bar at the top of the page indicating how much of the page has been scrolled.
