@@ -45,10 +45,9 @@ export const App: React.FC = () => {
   return (
     <BrowserRouter>
       <div
-        className={`min-h-screen relative transition-colors duration-300 ${
-          lightMode
-            ? 'bg-[#0a0f24] text-slate-100'
-            : 'bg-[#05060b] text-slate-100'
+        data-contrast={lightMode ? 'slate' : 'obsidian'}
+        className={`min-h-screen relative studio-grain transition-colors duration-300 text-slate-100 ${
+          lightMode ? 'bg-[#0b111a]' : 'bg-[#07090d]'
         }`}
       >
         <ScrollProgress />
@@ -57,6 +56,7 @@ export const App: React.FC = () => {
 
         <Navbar
           profile={portfolio.profile}
+          activeSection={activeSection}
           sceneMode={sceneMode}
           onChangeSceneMode={setSceneMode}
           onOpenAssistant={() => setAssistantOpen(true)}
@@ -106,5 +106,3 @@ export const App: React.FC = () => {
 };
 
 export default App;
-
-// "App" component that serves as the main entry point of the portfolio application. It manages global state, routing, and layout, including the 3D background, navigation bar, footer, and AI chatbot widget. The component fetches portfolio data from an API and updates the state accordingly. It also handles light/dark mode toggling and tracks the active section for dynamic background effects.
