@@ -121,17 +121,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   prefersReduced
                     ? false
                     : {
-                        opacity: 0,
-                        y: 18,
-                        clipPath: 'inset(4% 0% 0% 0% round 24px)',
+                        opacity: 0.01,
+                        y: 16,
                       }
                 }
                 whileInView={{
                   opacity: 1,
                   y: 0,
-                  clipPath: 'inset(0% 0% 0% 0% round 24px)',
                 }}
-                viewport={{ once: true, amount: 0.08 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{
                   duration: 0.42,
                   delay: Math.min(index * 0.04, 0.2),
