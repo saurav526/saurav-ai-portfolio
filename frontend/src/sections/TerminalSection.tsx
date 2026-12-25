@@ -112,6 +112,7 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
               `0${idx + 1}. ${p.title} (${p.subtitle})\n` +
               `    Summary : ${p.short_description}\n` +
               `    Stack   : ${p.tech_stack.join(', ')}\n` +
+              (p.live_url ? `    Live    : ${p.live_url}\n` : '') +
               `    GitHub  : ${p.github_url}`
           )
           .join('\n\n');
