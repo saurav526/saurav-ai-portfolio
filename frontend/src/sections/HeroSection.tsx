@@ -33,37 +33,37 @@ const ORBIT_NODES = [
     label: 'LangGraph',
     sub: 'Multi-Agent',
     detail: 'Stateful coordinator + specialist agent graphs',
-    tint: 'text-emerald-300 border-emerald-400/35',
+    tint: 'text-orange-300 border-orange-400/35',
   },
   {
     label: 'RAG + FAISS',
     sub: 'Vector Search',
     detail: 'Semantic chunking + cosine-ranked grounding',
-    tint: 'text-cyan-300 border-cyan-400/35',
+    tint: 'text-white border-white/30',
   },
   {
     label: 'SHAP XAI',
     sub: 'Explainable ML',
     detail: 'Patient-level feature attribution & MLflow',
-    tint: 'text-amber-300 border-amber-400/35',
+    tint: 'text-red-300 border-red-400/35',
   },
   {
     label: 'FastMCP',
     sub: 'MCP Tool Server',
     detail: 'JSON-RPC tools & live SQLite resources',
-    tint: 'text-teal-300 border-teal-400/35',
+    tint: 'text-orange-200 border-orange-300/35',
   },
   {
     label: 'FastAPI',
     sub: 'MLOps Serving',
     detail: 'Secured REST routes + Prometheus /metrics',
-    tint: 'text-sky-300 border-sky-400/35',
+    tint: 'text-red-200 border-red-400/35',
   },
   {
     label: 'Graph ML',
     sub: 'Autoencoders + RL',
     detail: 'Self-supervised anomaly scoring + defense policy',
-    tint: 'text-rose-300 border-rose-400/35',
+    tint: 'text-white border-white/35',
   },
 ];
 
@@ -103,7 +103,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="hero"
       className="relative min-h-[calc(100vh-4rem)] pt-24 pb-16 flex items-center overflow-hidden"
     >
-      <Section3DBackdrop variant="neural" accent="emerald" />
+      <Section3DBackdrop variant="neural" accent="orange" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
@@ -116,21 +116,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap items-center gap-2.5"
             >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d131b]/90 border border-white/10 backdrop-blur-md text-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#160e0d]/90 border border-white/15 backdrop-blur-md text-xs">
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${
                     profile.availability_active
-                      ? 'bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse'
-                      : 'bg-amber-400'
+                      ? 'bg-orange-500 shadow-[0_0_10px_#f97316] animate-pulse'
+                      : 'bg-red-500'
                   }`}
                 />
-                <span className="font-medium text-slate-200">
+                <span className="font-medium text-white">
                   {profile.availability_status}
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-200 font-mono">
-                <MapPin className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/12 border border-red-400/30 text-xs text-orange-100 font-mono">
+                <MapPin className="w-3.5 h-3.5 text-orange-400 shrink-0" />
                 <span>{profile.location}</span>
               </div>
             </motion.div>
@@ -147,10 +147,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="space-y-3.5"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-mono uppercase tracking-[0.22em] text-cyan-300">
+                <span className="text-xs font-mono uppercase tracking-[0.22em] text-white">
                   {profile.name}
                 </span>
-                <span className="h-px w-10 bg-gradient-to-r from-emerald-400/80 to-transparent" />
+                <span className="h-px w-10 bg-gradient-to-r from-orange-500 via-red-500 to-transparent" />
                 <div className="h-6 flex items-center overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.span
@@ -159,7 +159,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
                       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                      className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-200 border border-emerald-400/35"
+                      className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-md bg-orange-500/15 text-orange-200 border border-orange-400/40"
                     >
                       {ROLES[roleIndex]}
                     </motion.span>
@@ -184,7 +184,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 delay: 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="text-sm sm:text-base text-slate-300 prose-measure"
+              className="text-sm sm:text-base text-stone-200 prose-measure"
             >
               {profile.subheadline}
             </motion.p>
@@ -194,7 +194,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.18 }}
-              className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-300"
+              className="flex flex-wrap items-center gap-2 text-xs font-mono text-white"
             >
               {[
                 'AI Engineer',
@@ -202,7 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               ].map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-1 rounded-lg bg-[#0d121a] border border-white/[0.09] text-slate-300"
+                  className="px-2.5 py-1 rounded-lg bg-[#160e0d] border border-orange-400/30 text-orange-100"
                 >
                   {tag}
                 </span>
@@ -219,7 +219,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={() => scrollToSection('#projects')}
-                className="shimmer-sweep inline-flex items-center gap-2 px-5 min-h-[46px] rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 shadow-[0_0_28px_rgba(16,185,129,0.32)] transition transform hover:-translate-y-0.5"
+                className="shimmer-sweep inline-flex items-center gap-2 px-5 min-h-[46px] rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-orange-600 via-red-600 to-red-500 hover:brightness-110 text-white shadow-[0_0_28px_rgba(239,68,68,0.38)] transition transform hover:-translate-y-0.5"
               >
                 <span>Explore My Work</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -228,18 +228,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <a
                 href={asset('/Saurav_Kumar_Resume.pdf')}
                 download="Saurav_Kumar_Resume.pdf"
-                className="inline-flex items-center gap-2 px-5 min-h-[46px] rounded-xl text-xs sm:text-sm font-semibold bg-[#101620] hover:bg-[#161f2d] border border-white/15 text-white transition transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-5 min-h-[46px] rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-orange-50 border border-white text-[#140a08] shadow-[0_8px_24px_rgba(255,255,255,0.12)] transition transform hover:-translate-y-0.5"
               >
-                <Download className="w-4 h-4 text-cyan-300 shrink-0" />
+                <Download className="w-4 h-4 text-red-600 shrink-0" />
                 <span>Download Resume</span>
               </a>
 
               <button
                 type="button"
                 onClick={() => scrollToSection('#contact')}
-                className="inline-flex items-center gap-2 px-5 min-h-[46px] rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/35 text-cyan-200 transition transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-5 min-h-[46px] rounded-xl text-xs sm:text-sm font-semibold bg-red-500/12 hover:bg-red-500/22 border border-red-400/40 text-white transition transform hover:-translate-y-0.5"
               >
-                <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+                <Sparkles className="w-4 h-4 text-orange-400 shrink-0" />
                 <span>Let&apos;s Connect</span>
               </button>
             </motion.div>
@@ -249,15 +249,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="pt-1 flex flex-wrap items-center gap-2.5"
+              className="pt-1 pr-14 sm:pr-0 flex flex-wrap items-center gap-2 sm:gap-2.5"
             >
               <a
                 href={profile.github_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 min-h-[42px] rounded-xl bg-[#0d121a] hover:bg-[#131a25] border border-white/[0.09] text-xs text-slate-300 hover:text-white transition"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 min-h-[44px] rounded-xl bg-[#160e0d] hover:bg-[#1f1210] border border-white/[0.12] text-xs text-stone-200 hover:text-white transition"
               >
-                <Github className="w-4 h-4 text-emerald-400 shrink-0" />
+                <Github className="w-4 h-4 text-orange-400 shrink-0" />
                 <span>github.com/saurav526</span>
               </a>
 
@@ -265,26 +265,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 href={profile.linkedin_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 min-h-[42px] rounded-xl bg-[#0d121a] hover:bg-[#131a25] border border-white/[0.09] text-xs text-slate-300 hover:text-white transition"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 min-h-[44px] rounded-xl bg-[#160e0d] hover:bg-[#1f1210] border border-white/[0.12] text-xs text-stone-200 hover:text-white transition"
               >
-                <Linkedin className="w-4 h-4 text-cyan-400 shrink-0" />
+                <Linkedin className="w-4 h-4 text-red-400 shrink-0" />
                 <span>LinkedIn</span>
               </a>
 
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 px-3.5 min-h-[42px] rounded-xl bg-[#0d121a] hover:bg-[#131a25] border border-white/[0.09] text-xs text-slate-300 hover:text-white transition"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 min-h-[44px] rounded-xl bg-[#160e0d] hover:bg-[#1f1210] border border-white/[0.12] text-xs text-stone-200 hover:text-white transition"
               >
-                <Mail className="w-4 h-4 text-amber-300 shrink-0" />
+                <Mail className="w-4 h-4 text-white shrink-0" />
                 <span>Email</span>
               </a>
 
               <button
                 type="button"
                 onClick={onOpenAssistant}
-                className="inline-flex items-center gap-2 px-3.5 min-h-[42px] rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-400/35 text-xs text-emerald-200 transition"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 min-h-[44px] rounded-xl bg-orange-500/14 hover:bg-orange-500/24 border border-orange-400/40 text-xs text-white transition"
               >
-                <Bot className="w-4 h-4 text-cyan-300 shrink-0" />
+                <Bot className="w-4 h-4 text-orange-300 shrink-0" />
                 <span>Ask Saurav AI</span>
               </button>
             </motion.div>
@@ -295,14 +295,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <Tilt3DCard
               intensity={8.5}
               pedestal
-              glowColor="rgba(34, 211, 238, 0.22)"
+              glowColor="rgba(249, 115, 22, 0.24)"
               className="rounded-3xl"
             >
-              <div className="relative rounded-3xl studio-hairline bg-gradient-to-br from-[#0e151f] via-[#0a0f17] to-[#07090d] p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.75)] overflow-hidden">
+              <div className="relative rounded-3xl studio-hairline bg-gradient-to-br from-[#1f100c] via-[#130b0a] to-[#0b0707] p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.75)] overflow-hidden">
                 {/* Directional Studio Overhead Spot Glow */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-44 rounded-full bg-emerald-400/12 blur-3xl"
+                  className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-44 rounded-full bg-orange-500/16 blur-3xl"
                 />
 
                 {/* 3D Rotating Holographic Rings Behind Portrait */}
@@ -324,7 +324,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         ease: 'easeInOut',
                       },
                     }}
-                    className="w-72 h-72 rounded-full border border-cyan-400/20 border-dashed"
+                    className="w-72 h-72 rounded-full border border-orange-400/25 border-dashed"
                   />
                   <motion.div
                     animate={
@@ -340,21 +340,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         ease: 'easeInOut',
                       },
                     }}
-                    className="absolute w-80 h-80 rounded-full border border-emerald-400/20"
+                    className="absolute w-80 h-80 rounded-full border border-red-500/25"
                   />
                 </div>
 
                 {/* Top Telemetry Header */}
-                <div className="relative z-10 flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/[0.08]">
+                <div className="relative z-10 flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/[0.1]">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400/75 shrink-0" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/75 shrink-0" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 shrink-0" />
-                    <span className="ml-1 text-[11px] font-mono text-slate-400 truncate">
+                    <span className="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-orange-400 shrink-0" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/90 shrink-0" />
+                    <span className="ml-1 text-[11px] font-mono text-stone-300 truncate">
                       NEURAL_CORE://SAURAV_KUMAR.AI
                     </span>
                   </div>
-                  <span className="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/12 text-cyan-300 border border-cyan-400/30 tabular-numerals">
+                  <span className="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-white border border-white/25 tabular-numerals">
                     B.Tech AI &amp; DS • 2028
                   </span>
                 </div>
@@ -365,10 +365,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     {/* Studio Pedestal Floor Shadow */}
                     <div
                       aria-hidden="true"
-                      className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-3/4 h-4 rounded-full bg-black/70 blur-md"
+                      className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-3/4 h-4 rounded-full bg-black/75 blur-md"
                     />
-                    <div className="relative w-44 h-44 sm:w-48 sm:h-48 rounded-2xl p-[3px] bg-gradient-to-tr from-emerald-400 via-cyan-300 to-amber-300 shadow-[0_18px_45px_rgba(16,185,129,0.25)]">
-                      <div className="w-full h-full rounded-[13px] overflow-hidden bg-[#07090d] ring-1 ring-inset ring-white/15">
+                    <div className="relative w-44 h-44 sm:w-48 sm:h-48 rounded-2xl p-[3px] bg-gradient-to-tr from-white via-orange-500 to-red-600 shadow-[0_18px_45px_rgba(249,115,22,0.3)]">
+                      <div className="w-full h-full rounded-[13px] overflow-hidden bg-[#0b0707] ring-1 ring-inset ring-white/20">
                         <img
                           src={asset('/saurav-profile.jpg')}
                           alt="Saurav Kumar — AI Engineer & Data Scientist"
@@ -376,8 +376,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         />
                       </div>
                       <div className="absolute -bottom-3.5 inset-x-0 flex justify-center pointer-events-none preserve-3d">
-                        <div className="depth-z-lg whitespace-nowrap px-3.5 py-1 rounded-full bg-[#090d14]/95 border border-cyan-400/45 text-[11px] font-mono text-cyan-200 shadow-lg flex items-center gap-1.5 backdrop-blur-md">
-                          <BrainCircuit className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <div className="depth-z-lg whitespace-nowrap px-3.5 py-1 rounded-full bg-[#120a09]/95 border border-orange-400/50 text-[11px] font-mono text-white shadow-lg flex items-center gap-1.5 backdrop-blur-md">
+                          <BrainCircuit className="w-3.5 h-3.5 text-red-400 shrink-0" />
                           <span>Saurav Kumar • AI Engineer</span>
                         </div>
                       </div>
@@ -397,8 +397,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           onClick={() => scrollToSection('#projects')}
                           className={`relative text-left p-2.5 rounded-xl border transition-colors duration-150 min-w-0 ${
                             isCurrent
-                              ? 'bg-emerald-500/14 border-cyan-400/55 shadow-[0_0_18px_rgba(34,211,238,0.18)]'
-                              : 'bg-white/[0.03] border-white/[0.08] hover:bg-white/[0.06]'
+                              ? 'bg-gradient-to-br from-orange-500/18 to-red-500/15 border-orange-400/60 shadow-[0_0_18px_rgba(249,115,22,0.22)]'
+                              : 'bg-white/[0.03] border-white/[0.1] hover:bg-white/[0.07]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1">
@@ -407,11 +407,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                             </span>
                             <Network
                               className={`w-3 h-3 shrink-0 ${
-                                isCurrent ? 'text-cyan-300' : 'text-slate-500'
+                                isCurrent ? 'text-orange-300' : 'text-stone-400'
                               }`}
                             />
                           </div>
-                          <div className="text-[10px] font-mono text-slate-400 truncate mt-0.5">
+                          <div className="text-[10px] font-mono text-stone-300 truncate mt-0.5">
                             {node.sub}
                           </div>
                         </button>
@@ -420,12 +420,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </div>
 
                   {/* Bottom Live Pipeline Telemetry Bar */}
-                  <div className="w-full mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[10.5px] font-mono text-slate-400">
-                    <span className="flex items-center gap-1.5 text-emerald-300 min-w-0">
-                      <Cpu className="w-3.5 h-3.5 shrink-0" />
+                  <div className="w-full mt-4 pt-3 border-t border-white/[0.1] flex items-center justify-between gap-2 text-[10.5px] font-mono text-stone-300">
+                    <span className="flex items-center gap-1.5 text-orange-200 min-w-0">
+                      <Cpu className="w-3.5 h-3.5 text-red-400 shrink-0" />
                       <span className="truncate">{currentNode.detail}</span>
                     </span>
-                    <span className="text-cyan-300 shrink-0 whitespace-nowrap tabular-numerals">
+                    <span className="text-white shrink-0 whitespace-nowrap tabular-numerals">
                       SHAP • RAG • MCP
                     </span>
                   </div>
