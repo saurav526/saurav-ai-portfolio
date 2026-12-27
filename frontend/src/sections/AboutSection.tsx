@@ -27,7 +27,7 @@ const CORE_PILLARS = [
   {
     index: '01',
     title: 'Agentic AI & Multi-Agent Orchestration',
-    desc: 'Stateful multi-agent coordinator and specialist workflows with LangGraph, LangChain, and deterministic tool-calling pipelines with RBAC & human-in-the-loop controls.',
+    desc: 'Coordinator and specialist agent workflows using LangGraph, RBAC, and confirmation gates.',
     tags: ['LangGraph', 'Coordinator/Specialist', 'Tool Calling'],
     icon: Workflow,
     featured: true,
@@ -36,7 +36,7 @@ const CORE_PILLARS = [
   {
     index: '02',
     title: 'RAG Systems & Model Context Protocol (MCP)',
-    desc: 'FAISS & TF-IDF cosine-similarity retrieval paired with FastMCP / JSON-RPC servers exposing typed SQLite & transactional tools and live dynamic resources.',
+    desc: 'FAISS and TF-IDF retrieval paired with JSON-RPC FastMCP servers.',
     tags: ['FastMCP', 'JSON-RPC', 'FAISS + TF-IDF'],
     icon: Server,
     featured: true,
@@ -45,7 +45,7 @@ const CORE_PILLARS = [
   {
     index: '03',
     title: 'Data Science & Artificial Intelligence',
-    desc: 'Exploratory data analysis, statistical feature engineering, and end-to-end analytical problem solving.',
+    desc: 'Exploratory analysis, feature engineering, and statistical modeling.',
     icon: BrainCircuit,
     featured: false,
     accent: 'text-emerald-300 border-white/[0.09]',
@@ -53,7 +53,7 @@ const CORE_PILLARS = [
   {
     index: '04',
     title: 'Machine Learning & Deep Learning',
-    desc: 'Benchmarking Logistic Regression, Random Forest, Gradient Boosting, Isolation Forest, and Graph Autoencoders.',
+    desc: 'Classification, Isolation Forest, and Graph Autoencoders.',
     icon: Cpu,
     featured: false,
     accent: 'text-cyan-300 border-white/[0.09]',
@@ -61,7 +61,7 @@ const CORE_PILLARS = [
   {
     index: '05',
     title: 'Generative AI & LLM Applications',
-    desc: 'Grounded generation with Hugging Face and Groq LLMs using anti-hallucination prompt engineering and PII tokenization.',
+    desc: 'Grounded LLM answers with prompt constraints and PII tokenization.',
     icon: Sparkles,
     featured: false,
     accent: 'text-amber-300 border-white/[0.09]',
@@ -69,7 +69,7 @@ const CORE_PILLARS = [
   {
     index: '06',
     title: 'Backend Development & Deployment',
-    desc: 'API-key-secured FastAPI microservices, SQLAlchemy ORM persistence, and Docker Compose containerization.',
+    desc: 'Secured FastAPI services, SQLAlchemy persistence, and Docker Compose.',
     icon: Code2,
     featured: false,
     accent: 'text-sky-300 border-white/[0.09]',
@@ -77,15 +77,15 @@ const CORE_PILLARS = [
   {
     index: '07',
     title: 'Model Evaluation & Explainability (SHAP)',
-    desc: 'ROC-AUC model selection, MLflow tracking, 16-scenario agent evals, and patient-level SHAP feature attribution.',
+    desc: 'ROC-AUC selection, MLflow runs, agent evals, and SHAP.',
     icon: ShieldCheck,
     featured: false,
     accent: 'text-teal-300 border-white/[0.09]',
   },
   {
     index: '08',
-    title: 'Production-Oriented AI Applications',
-    desc: 'Audit logging in PostgreSQL/SQLite, Prometheus /metrics exposition, Pytest suites, and deterministic fallbacks.',
+    title: 'System Reliability & Observability',
+    desc: 'SQL audit logs, Prometheus metrics, Pytest checks, and fallbacks.',
     icon: Activity,
     featured: false,
     accent: 'text-emerald-300 border-white/[0.09]',
@@ -202,11 +202,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   {profile.bio}
                 </p>
                 <p className="text-xs sm:text-sm text-slate-400 prose-measure">
-                  Every system I build is designed with real-world operational rigor: pairing statistical and deep learning models with{' '}
+                  My projects pair{' '}
                   <strong className="text-slate-200 font-medium">
-                    SHAP explainability, MLflow tracking, FastAPI REST microservices, SQLAlchemy audit logs, Pytest verification,
+                    modeling and SHAP explainability with MLflow tracking, FastAPI endpoints, database audit logs, Pytest suites,
                   </strong>{' '}
-                  and deterministic fallbacks so applications remain reliable even when external LLM APIs are unavailable.
+                  and offline fallbacks.
                 </p>
               </div>
             </Tilt3DCard>
