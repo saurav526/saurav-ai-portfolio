@@ -15,7 +15,7 @@ import {
 import { asset } from '../lib/asset';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
-const STORAGE_KEY = 'saurav_portfolio_state_v3';
+const STORAGE_KEY = 'saurav_portfolio_state_v4';
 const CONTACTS_STORAGE_KEY = 'saurav_portfolio_contacts_v2';
 
 /* --------------------------------------------------
@@ -190,7 +190,7 @@ export async function fetchGitHubProfile(): Promise<GitHubProfileData> {
               u.html_url || 'https://github.com/saurav526',
             bio:
               u.bio ||
-              'AI Engineer | Data Scientist | Machine Learning Engineer | Generative AI Developer',
+              'AI Engineer | Data Scientist',
             location:
               u.location || 'Pune, Maharashtra, India',
             public_repos:
