@@ -18,7 +18,7 @@ interface Tilt3DCardProps {
 export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
   children,
   className = '',
-  glowColor = 'rgba(16, 185, 129, 0.18)',
+  glowColor = 'rgba(249, 115, 22, 0.2)',
   intensity = 8.5,
   pedestal = false,
 }) => {
