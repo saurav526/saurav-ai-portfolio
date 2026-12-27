@@ -33,58 +33,58 @@ interface SectionPalette {
 
 const SECTION_PALETTES: Record<string, SectionPalette> = {
   hero: {
-    nodes: ['#10b981', '#22d3ee', '#fbbf24'],
-    lineRgb: '34, 211, 238',
-    gridRgb: '16, 185, 129',
-    pulse: '#34d399',
+    nodes: ['#f97316', '#ffffff', '#ef4444'],
+    lineRgb: '249, 115, 22',
+    gridRgb: '239, 68, 68',
+    pulse: '#ffffff',
   },
   about: {
-    nodes: ['#22d3ee', '#10b981', '#38bdf8'],
-    lineRgb: '16, 185, 129',
-    gridRgb: '34, 211, 238',
-    pulse: '#22d3ee',
+    nodes: ['#ffffff', '#fb923c', '#ef4444'],
+    lineRgb: '251, 146, 60',
+    gridRgb: '255, 247, 237',
+    pulse: '#fb923c',
   },
   skills: {
-    nodes: ['#34d399', '#22d3ee', '#fbbf24'],
-    lineRgb: '16, 185, 129',
-    gridRgb: '56, 189, 248',
-    pulse: '#fbbf24',
+    nodes: ['#fb923c', '#ef4444', '#ffffff'],
+    lineRgb: '239, 68, 68',
+    gridRgb: '249, 115, 22',
+    pulse: '#fb923c',
   },
   experience: {
-    nodes: ['#38bdf8', '#10b981', '#22d3ee'],
-    lineRgb: '56, 189, 248',
-    gridRgb: '16, 185, 129',
-    pulse: '#38bdf8',
+    nodes: ['#ffffff', '#f97316', '#f87171'],
+    lineRgb: '248, 113, 113',
+    gridRgb: '249, 115, 22',
+    pulse: '#ffffff',
   },
   projects: {
-    nodes: ['#10b981', '#22d3ee', '#fbbf24'],
-    lineRgb: '34, 211, 238',
-    gridRgb: '251, 191, 36',
-    pulse: '#22d3ee',
+    nodes: ['#f97316', '#ef4444', '#fff7ed'],
+    lineRgb: '249, 115, 22',
+    gridRgb: '239, 68, 68',
+    pulse: '#fb923c',
   },
   terminal: {
-    nodes: ['#10b981', '#34d399', '#22d3ee'],
-    lineRgb: '16, 185, 129',
-    gridRgb: '16, 185, 129',
-    pulse: '#34d399',
+    nodes: ['#ef4444', '#fb923c', '#ffffff'],
+    lineRgb: '239, 68, 68',
+    gridRgb: '251, 146, 60',
+    pulse: '#ef4444',
   },
   github: {
-    nodes: ['#22d3ee', '#38bdf8', '#10b981'],
-    lineRgb: '56, 189, 248',
-    gridRgb: '34, 211, 238',
-    pulse: '#22d3ee',
+    nodes: ['#fb923c', '#ffffff', '#ef4444'],
+    lineRgb: '249, 115, 22',
+    gridRgb: '239, 68, 68',
+    pulse: '#ffffff',
   },
   education: {
-    nodes: ['#fbbf24', '#10b981', '#22d3ee'],
-    lineRgb: '251, 191, 36',
-    gridRgb: '16, 185, 129',
-    pulse: '#fbbf24',
+    nodes: ['#fff7ed', '#f97316', '#ef4444'],
+    lineRgb: '251, 146, 60',
+    gridRgb: '239, 68, 68',
+    pulse: '#fff7ed',
   },
   contact: {
-    nodes: ['#10b981', '#22d3ee', '#38bdf8'],
-    lineRgb: '16, 185, 129',
-    gridRgb: '34, 211, 238',
-    pulse: '#34d399',
+    nodes: ['#f97316', '#ffffff', '#dc2626'],
+    lineRgb: '249, 115, 22',
+    gridRgb: '220, 38, 38',
+    pulse: '#ffffff',
   },
 };
 
@@ -410,8 +410,8 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
       aria-hidden="true"
     >
       {/* Whisper-soft calibrated studio ambient orbs (max 2, low alpha) */}
-      <div className="absolute -top-56 -left-48 w-[38rem] h-[38rem] rounded-full bg-emerald-500/[0.06] blur-[140px]" />
-      <div className="absolute top-1/4 -right-48 w-[34rem] h-[34rem] rounded-full bg-cyan-400/[0.055] blur-[140px]" />
+      <div className="absolute -top-56 -left-48 w-[38rem] h-[38rem] rounded-full bg-orange-500/[0.065] blur-[140px]" />
+      <div className="absolute top-1/4 -right-48 w-[34rem] h-[34rem] rounded-full bg-red-500/[0.055] blur-[140px]" />
       <canvas ref={canvasRef} className="w-full h-full block opacity-85" />
     </div>
   );
