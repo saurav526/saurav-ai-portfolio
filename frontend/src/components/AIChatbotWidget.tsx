@@ -43,7 +43,7 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
     {
       id: 'welcome',
       role: 'assistant',
-      content: `Hi! I'm **Saurav AI**, the grounded portfolio assistant for **${portfolio.profile.name}**. Ask me anything about his **flagship AI & ML projects**, **technical skills**, **EduSkills (AICTE & Siemens) internship**, **B.Tech education**, or **contact details**!`,
+      content: `Ask about **${portfolio.profile.name}**'s projects, skills, EduSkills internship, degree, or contact details.`,
       mode: 'verified_knowledge_engine',
       sources: ['Verified Resume', 'Portfolio Database'],
     },
