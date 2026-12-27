@@ -23,57 +23,49 @@ const CATEGORIES = [
   {
     number: '01',
     name: 'Programming',
-    description:
-      'Core programming languages, problem solving, and software development.',
+    description: 'Languages and algorithmic fundamentals.',
     icon: Code2,
   },
   {
     number: '02',
     name: 'AI and Machine Learning',
-    description:
-      'Machine learning, deep learning, NLP, computer vision, and model development.',
+    description: 'ML, deep learning, NLP, and modeling.',
     icon: BrainCircuit,
   },
   {
     number: '03',
     name: 'Generative AI and Agentic AI',
-    description:
-      'LLMs, RAG, AI agents, multi-agent systems, LLM evaluation, and AI security.',
+    description: 'LLMs, RAG, multi-agent flows, and MCP.',
     icon: Sparkles,
   },
   {
     number: '04',
     name: 'Frameworks and Libraries',
-    description:
-      'Libraries and frameworks for AI engineering, data science, and application development.',
+    description: 'Python ML, data, and API libraries.',
     icon: Layers,
   },
   {
     number: '05',
     name: 'Backend Development',
-    description:
-      'API development, backend architecture, authentication, and system integration.',
+    description: 'API design, auth, and backend services.',
     icon: Server,
   },
   {
     number: '06',
     name: 'Databases',
-    description:
-      'Relational databases, NoSQL databases, data modelling, and database management.',
+    description: 'Relational and document data storage.',
     icon: Database,
   },
   {
     number: '07',
     name: 'Cloud and MLOps',
-    description:
-      'Cloud infrastructure, model deployment, CI/CD, monitoring, and LLMOps.',
+    description: 'Containers, tracking, metrics, and version control.',
     icon: Cloud,
   },
   {
     number: '08',
     name: 'Analytics and Development Tools',
-    description:
-      'Data visualization, business intelligence, version control, and development tools.',
+    description: 'Dashboards, notebooks, and developer environments.',
     icon: BarChart3,
   },
 ];
@@ -102,12 +94,12 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
 
   return (
     <section id="skills" className="relative py-24 overflow-hidden">
-      <Section3DBackdrop variant="matrix" accent="emerald" />
+      <Section3DBackdrop variant="matrix" accent="orange" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs font-mono text-emerald-300 mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/12 border border-orange-400/30 text-xs font-mono text-orange-200 mb-4">
               <span>02 // TECHNICAL ARSENAL</span>
             </div>
 
@@ -116,19 +108,19 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
               <span className="section-gradient-text">Expertise Matrix</span>
             </h2>
 
-            <p className="text-sm text-slate-400 mt-3 prose-measure">
-              Select any engineering domain to inspect all{' '}
-              <span className="font-mono text-cyan-300 tabular-numerals">
+            <p className="text-sm text-stone-300 mt-3 prose-measure">
+              Select a domain to inspect all{' '}
+              <span className="font-mono text-white tabular-numerals">
                 {skills.length}
               </span>{' '}
-              applied technologies, frameworks, and infrastructure tools.
+              tools and technologies.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0d121a] border border-white/[0.09] text-xs font-mono text-slate-300 shrink-0 tabular-numerals">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#160e0d] border border-white/[0.1] text-xs font-mono text-stone-200 shrink-0 tabular-numerals">
             <span>08 DOMAINS</span>
-            <span className="text-slate-600">//</span>
-            <span className="text-emerald-300">
+            <span className="text-stone-500">//</span>
+            <span className="text-orange-300">
               {skills.length} TECHNOLOGIES
             </span>
           </div>
@@ -153,8 +145,8 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                   aria-pressed={isSelected}
                   className={`relative text-left rounded-2xl p-3.5 sm:p-4 border transition-colors duration-150 min-w-0 ${
                     isSelected
-                      ? 'border-cyan-400/45 bg-[#101822]'
-                      : 'border-white/[0.08] bg-[#0b1017]/90 hover:bg-[#0f151f] hover:border-white/15'
+                      ? 'border-orange-400/55 bg-[#1b100e]'
+                      : 'border-white/[0.1] bg-[#130b0a]/90 hover:bg-[#190f0d] hover:border-white/20'
                   }`}
                 >
                   {isSelected && (
@@ -165,7 +157,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                         stiffness: 300,
                         damping: 26,
                       }}
-                      className="absolute inset-0 rounded-2xl border border-cyan-400/45 bg-gradient-to-r from-emerald-500/[0.08] to-cyan-500/[0.06] pointer-events-none"
+                      className="absolute inset-0 rounded-2xl border border-orange-400/50 bg-gradient-to-r from-orange-500/[0.1] to-red-500/[0.08] pointer-events-none"
                     />
                   )}
                   <div className="relative z-10 flex items-center justify-between gap-3">
@@ -174,21 +166,21 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                         className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
                           isSelected
                             ? theme.pillTint
-                            : 'bg-white/[0.04] border-white/10 text-slate-300'
+                            : 'bg-white/[0.05] border-white/15 text-stone-200'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono text-slate-400 tabular-numerals">
+                          <span className="text-[10px] font-mono text-stone-400 tabular-numerals">
                             {category.number}
                           </span>
                           <h3 className="text-xs sm:text-sm font-display font-bold text-white truncate">
                             {category.name}
                           </h3>
                         </div>
-                        <p className="text-[11px] text-slate-400 truncate mt-0.5">
+                        <p className="text-[11px] text-stone-300 truncate mt-0.5">
                           {category.description}
                         </p>
                       </div>
@@ -198,7 +190,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                       className={`shrink-0 text-[11px] font-mono px-2 py-0.5 rounded-md border tabular-numerals ${
                         isSelected
                           ? theme.pillTint
-                          : 'bg-white/[0.04] border-white/10 text-slate-400'
+                          : 'bg-white/[0.05] border-white/12 text-stone-300'
                       }`}
                     >
                       {count}
@@ -250,7 +242,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                     className="relative z-10 space-y-6"
                   >
                     {/* Header */}
-                    <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-white/[0.09]">
+                    <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-white/[0.1]">
                       <div className="space-y-1.5 min-w-0">
                         <div className="flex items-center gap-2">
                           <span
@@ -258,14 +250,14 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                           >
                             DOMAIN // {selectedDomain.number}
                           </span>
-                          <span className="text-xs font-mono text-slate-400 tabular-numerals">
+                          <span className="text-xs font-mono text-stone-300 tabular-numerals">
                             {domainSkills.length} Verified Skills
                           </span>
                         </div>
                         <h3 className="text-xl sm:text-2xl font-display font-bold text-white">
                           {selectedDomain.name}
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-300 prose-measure">
+                        <p className="text-xs sm:text-sm text-stone-200 prose-measure">
                           {selectedDomain.description}
                         </p>
                       </div>
@@ -276,7 +268,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                       {domainSkills.map((sk) => (
                         <div
                           key={sk.id}
-                          className="rounded-xl border border-white/[0.08] bg-[#070a0f]/75 p-3.5 hover:border-white/20 transition-colors min-w-0 flex flex-col justify-between"
+                          className="rounded-xl border border-white/[0.1] bg-[#0c0707]/80 p-3.5 hover:border-orange-400/35 transition-colors min-w-0 flex flex-col justify-between"
                         >
                           <div className="flex items-center justify-between gap-2 mb-1">
                             <span className="text-sm font-display font-bold text-white truncate">
@@ -289,7 +281,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                             </span>
                           </div>
                           {sk.description && (
-                            <p className="text-xs text-slate-400 leading-relaxed">
+                            <p className="text-xs text-stone-300 leading-relaxed">
                               {sk.description}
                             </p>
                           )}

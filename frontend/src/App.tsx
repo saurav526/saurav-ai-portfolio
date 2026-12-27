@@ -46,8 +46,8 @@ export const App: React.FC = () => {
     <BrowserRouter>
       <div
         data-contrast={lightMode ? 'slate' : 'obsidian'}
-        className={`min-h-screen relative studio-grain transition-colors duration-300 text-slate-100 ${
-          lightMode ? 'bg-[#0b111a]' : 'bg-[#07090d]'
+        className={`min-h-screen relative studio-grain transition-colors duration-300 text-stone-100 ${
+          lightMode ? 'bg-[#160d0b]' : 'bg-[#0b0707]'
         }`}
       >
         <ScrollProgress />

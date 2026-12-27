@@ -3,51 +3,59 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 interface Section3DBackdropProps {
   variant?: 'neural' | 'cyber' | 'orbital' | 'matrix' | 'prism';
-  accent?: 'emerald' | 'cyan' | 'amber' | 'cobalt' | 'violet' | 'purple';
+  accent?:
+    | 'orange'
+    | 'red'
+    | 'pearl'
+    | 'crimson'
+    | 'emerald'
+    | 'cyan'
+    | 'amber'
+    | 'cobalt'
+    | 'violet'
+    | 'purple';
 }
 
 export const Section3DBackdrop: React.FC<Section3DBackdropProps> = ({
   variant = 'orbital',
-  accent = 'emerald',
+  accent = 'orange',
 }) => {
   const prefersReduced = useReducedMotion();
 
   const resolvedAccent =
-    accent === 'violet'
-      ? 'emerald'
-      : accent === 'purple'
-      ? 'cyan'
-      : accent;
+    accent === 'cyan' || accent === 'cobalt' || accent === 'purple' || accent === 'red' || accent === 'crimson'
+      ? 'red'
+      : accent === 'pearl'
+      ? 'pearl'
+      : 'orange';
 
   const borderAccent =
-    resolvedAccent === 'cyan'
-      ? 'border-cyan-400/20'
-      : resolvedAccent === 'amber'
-      ? 'border-amber-400/20'
-      : resolvedAccent === 'cobalt'
-      ? 'border-sky-400/20'
-      : 'border-emerald-400/20';
+    resolvedAccent === 'red'
+      ? 'border-red-500/25'
+      : resolvedAccent === 'pearl'
+      ? 'border-white/25'
+      : 'border-orange-400/25';
 
   const dotBg =
-    resolvedAccent === 'amber'
-      ? 'bg-amber-400 shadow-[0_0_16px_#fbbf24]'
-      : resolvedAccent === 'cobalt'
-      ? 'bg-sky-400 shadow-[0_0_16px_#38bdf8]'
-      : 'bg-cyan-400 shadow-[0_0_16px_#22d3ee]';
+    resolvedAccent === 'red'
+      ? 'bg-red-500 shadow-[0_0_16px_#ef4444]'
+      : resolvedAccent === 'pearl'
+      ? 'bg-white shadow-[0_0_16px_#ffffff]'
+      : 'bg-orange-400 shadow-[0_0_16px_#fb923c]';
 
   const coreBg =
-    resolvedAccent === 'cyan'
-      ? 'bg-cyan-400/80 shadow-[0_0_12px_#22d3ee]'
-      : 'bg-emerald-400/80 shadow-[0_0_12px_#10b981]';
+    resolvedAccent === 'red'
+      ? 'bg-red-500/85 shadow-[0_0_12px_#ef4444]'
+      : resolvedAccent === 'pearl'
+      ? 'bg-white/90 shadow-[0_0_12px_#ffffff]'
+      : 'bg-orange-400/85 shadow-[0_0_12px_#fb923c]';
 
   const glowAccent =
-    resolvedAccent === 'cyan'
-      ? 'from-cyan-500/[0.07] via-emerald-500/[0.03] to-transparent'
-      : resolvedAccent === 'amber'
-      ? 'from-amber-400/[0.06] via-cyan-500/[0.03] to-transparent'
-      : resolvedAccent === 'cobalt'
-      ? 'from-sky-400/[0.07] via-cyan-500/[0.03] to-transparent'
-      : 'from-emerald-500/[0.07] via-cyan-500/[0.03] to-transparent';
+    resolvedAccent === 'red'
+      ? 'from-red-500/[0.075] via-orange-500/[0.03] to-transparent'
+      : resolvedAccent === 'pearl'
+      ? 'from-white/[0.06] via-orange-400/[0.03] to-transparent'
+      : 'from-orange-500/[0.075] via-red-500/[0.03] to-transparent';
 
   return (
     <div
@@ -122,7 +130,7 @@ export const Section3DBackdrop: React.FC<Section3DBackdropProps> = ({
           variant === 'cyber' || variant === 'matrix'
             ? 'right-12 bottom-16'
             : 'left-10 bottom-14'
-        } w-28 h-28 rounded-2xl border ${borderAccent} bg-white/[0.01] opacity-40`}
+        } w-28 h-28 rounded-2xl border ${borderAccent} bg-white/[0.015] opacity-45`}
       >
         <div
           className={`w-16 h-16 rounded-xl border ${borderAccent}`}
@@ -139,7 +147,7 @@ export const Section3DBackdrop: React.FC<Section3DBackdropProps> = ({
         <motion.div
           animate={{ y: ['0%', '100%'] }}
           transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-          className="w-full h-px bg-gradient-to-r from-transparent via-cyan-400/15 to-transparent"
+          className="w-full h-px bg-gradient-to-r from-transparent via-orange-400/20 to-transparent"
         />
       )}
     </div>

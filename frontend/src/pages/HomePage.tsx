@@ -6,7 +6,6 @@ import { SkillsSection } from '../sections/SkillsSection';
 import { ExperienceSection } from '../sections/ExperienceSection';
 import { ProjectsSection } from '../sections/ProjectsSection';
 import { TerminalSection } from '../sections/TerminalSection';
-import { GitHubSection } from '../sections/GitHubSection';
 import { EducationCertificationsSection } from '../sections/EducationCertificationsSection';
 import { ContactSection } from '../sections/ContactSection';
 interface HomePageProps {
@@ -48,7 +47,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       <ExperienceSection experiences={portfolio.experiences} />
       <ProjectsSection projects={portfolio.projects} />
       <TerminalSection portfolio={portfolio} />
-      <GitHubSection />
       <EducationCertificationsSection
         profile={portfolio.profile}
         certifications={portfolio.certifications}

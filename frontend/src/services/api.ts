@@ -1,11 +1,7 @@
-import {
-  FALLBACK_GITHUB_DATA,
-  INITIAL_PORTFOLIO_DATA,
-} from '../data/portfolioData';
+import { INITIAL_PORTFOLIO_DATA } from '../data/portfolioData';
 
 import {
   ContactSubmissionItem,
-  GitHubProfileData,
   PortfolioData,
   ProfileConfig,
   Project,
@@ -15,7 +11,7 @@ import {
 import { asset } from '../lib/asset';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
-const STORAGE_KEY = 'saurav_portfolio_state_v3';
+const STORAGE_KEY = 'saurav_portfolio_state_v4';
 const CONTACTS_STORAGE_KEY = 'saurav_portfolio_contacts_v2';
 
 /* --------------------------------------------------
@@ -121,107 +117,6 @@ export async function fetchPortfolioData(): Promise<PortfolioData> {
   }
 
   return getLocalPortfolioState();
-}
-
-/* --------------------------------------------------
-   GITHUB PROFILE
--------------------------------------------------- */
-
-export async function fetchGitHubProfile(): Promise<GitHubProfileData> {
-  try {
-    const resp = await fetch(`${API_BASE}/github/profile`);
-
-    if (resp.ok) {
-      return (await resp.json()) as GitHubProfileData;
-    }
-  } catch {
-    // Try direct public GitHub API if backend is offline
-    try {
-      const [uResp, rResp] = await Promise.all([
-        fetch('https://api.github.com/users/saurav526'),
-        fetch(
-          'https://api.github.com/users/saurav526/repos?sort=updated&per_page=12'
-        ),
-      ]);
-
-      if (uResp.ok && rResp.ok) {
-        const u = await uResp.json();
-        const repos = await rResp.json();
-
-        const langMap: Record<string, number> = {};
-
-        const formatted = (Array.isArray(repos) ? repos : [])
-          .filter((r: Record<string, unknown>) => !r.fork)
-          .map((r: Record<string, unknown>) => {
-            const lang = (r.language as string) || 'Python';
-
-            langMap[lang] = (langMap[lang] || 0) + 1;
-
-            return {
-              name: String(r.name || ''),
-              html_url: String(r.html_url || ''),
-              description:
-                String(r.description || '') ||
-                'AI, Machine Learning, and Data Science engineering repository.',
-              language: lang,
-              topics: Array.isArray(r.topics)
-                ? (r.topics as string[])
-                : [],
-              stargazers_count:
-                typeof r.stargazers_count === 'number'
-                  ? r.stargazers_count
-                  : null,
-              forks_count:
-                typeof r.forks_count === 'number'
-                  ? r.forks_count
-                  : null,
-              updated_at: String(r.updated_at || ''),
-            };
-          });
-
-        return {
-          source: 'github_live_api',
-          cached: false,
-          profile: {
-            username: u.login || 'saurav526',
-            name: u.name || 'Saurav Kumar',
-            avatar_url: u.avatar_url || asset('/saurav-profile.jpg'),
-            html_url:
-              u.html_url || 'https://github.com/saurav526',
-            bio:
-              u.bio ||
-              'AI Engineer | Data Scientist | Machine Learning Engineer | Generative AI Developer',
-            location:
-              u.location || 'Pune, Maharashtra, India',
-            public_repos:
-              typeof u.public_repos === 'number'
-                ? u.public_repos
-                : null,
-            followers:
-              typeof u.followers === 'number'
-                ? u.followers
-                : null,
-            following:
-              typeof u.following === 'number'
-                ? u.following
-                : null,
-          },
-          repositories:
-            formatted.length > 0
-              ? formatted
-              : FALLBACK_GITHUB_DATA.repositories,
-          languages:
-            Object.keys(langMap).length > 0
-              ? langMap
-              : FALLBACK_GITHUB_DATA.languages,
-        };
-      }
-    } catch {
-      // Rate limited or offline
-    }
-  }
-
-  return FALLBACK_GITHUB_DATA;
 }
 
 /* --------------------------------------------------

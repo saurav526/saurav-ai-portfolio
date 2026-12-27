@@ -43,7 +43,7 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
     {
       id: 'welcome',
       role: 'assistant',
-      content: `Hi! I'm **Saurav AI**, the grounded portfolio assistant for **${portfolio.profile.name}**. Ask me anything about his **flagship AI & ML projects**, **technical skills**, **EduSkills (AICTE & Siemens) internship**, **B.Tech education**, or **contact details**!`,
+      content: `Ask about **${portfolio.profile.name}**'s projects, skills, EduSkills internship, degree, or contact details.`,
       mode: 'verified_knowledge_engine',
       sources: ['Verified Resume', 'Portfolio Database'],
     },
@@ -207,9 +207,7 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
               return (
                 <strong
                   key={j}
-                  className={`font-semibold ${
-                    isUser ? 'text-slate-950' : 'text-white'
-                  }`}
+                  className="font-semibold text-white"
                 >
                   {part.slice(2, -2)}
                 </strong>
@@ -231,11 +229,11 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
         whileHover={prefersReduced ? undefined : { scale: 1.04 }}
         whileTap={prefersReduced ? undefined : { scale: 0.96 }}
         aria-label="Toggle Saurav AI Assistant"
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 min-h-[48px] rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-semibold text-xs shadow-[0_12px_35px_rgba(16,185,129,0.35)] border border-white/30"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2.5 px-3.5 sm:px-4 min-h-[46px] sm:min-h-[48px] rounded-2xl bg-gradient-to-r from-orange-600 via-red-600 to-red-500 text-white font-semibold text-xs shadow-[0_12px_35px_rgba(239,68,68,0.38)] border border-white/30"
       >
         <div className="relative">
-          <Bot className="w-5 h-5 text-slate-950" />
-          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-700 animate-ping" />
+          <Bot className="w-5 h-5 text-white" />
+          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-white animate-ping" />
         </div>
         <span className="hidden sm:inline">Ask Saurav AI</span>
       </motion.button>
@@ -255,22 +253,22 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
             }
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             style={{ transformOrigin: 'bottom right' }}
-            className="fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[430px] max-h-[78vh] flex flex-col rounded-2xl border border-emerald-400/35 bg-[#0a0f16]/98 backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[430px] max-h-[78vh] flex flex-col rounded-2xl border border-orange-400/40 bg-[#120a09]/98 backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden"
           >
             {/* Header */}
-            <div className="px-4 py-3.5 border-b border-white/[0.08] bg-gradient-to-r from-[#0d1917] via-[#0d131b] to-[#0a171c] flex items-center justify-between">
+            <div className="px-4 py-3.5 border-b border-white/[0.1] bg-gradient-to-r from-[#1e0d0b] via-[#150b0a] to-[#1a0b0d] flex items-center justify-between">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center shrink-0">
-                  <Bot className="w-5 h-5 text-emerald-300" />
+                <div className="w-9 h-9 rounded-xl bg-orange-500/16 border border-orange-400/40 flex items-center justify-center shrink-0">
+                  <Bot className="w-5 h-5 text-orange-300" />
                 </div>
                 <div className="min-w-0">
                   <div className="text-sm font-display font-bold text-white flex items-center gap-1.5">
                     <span>Saurav AI</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-red-500/15 text-red-200 border border-red-400/35">
                       RAG Grounded
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400 truncate">
+                  <div className="text-[11px] text-stone-300 truncate">
                     Verified Portfolio Knowledge Assistant
                   </div>
                 </div>
@@ -282,7 +280,7 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
                   onClick={resetChat}
                   title="Reset Conversation"
                   aria-label="Reset Conversation"
-                  className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition"
+                  className="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-white/10 transition"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
@@ -291,7 +289,7 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
                   onClick={onToggle}
                   title="Close Assistant"
                   aria-label="Close Assistant"
-                  className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition"
+                  className="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-white/10 transition"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -313,25 +311,25 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
                     }`}
                   >
                     {!isUser && (
-                      <div className="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0 mt-0.5">
-                        <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
+                      <div className="w-7 h-7 rounded-lg bg-orange-500/16 border border-orange-400/35 flex items-center justify-center shrink-0 mt-0.5">
+                        <Sparkles className="w-3.5 h-3.5 text-red-300" />
                       </div>
                     )}
 
                     <div
                       className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs ${
                         isUser
-                          ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-medium'
-                          : 'bg-[#101722] border border-white/[0.09] text-slate-200'
+                          ? 'bg-gradient-to-r from-orange-600 to-red-600 text-white font-medium'
+                          : 'bg-[#1a100e] border border-white/[0.1] text-stone-100'
                       }`}
                     >
                       {msg.content ? (
                         renderFormattedText(msg.content, isUser)
                       ) : (
-                        <div className="flex items-center gap-1.5 py-1 text-cyan-300">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce [animation-delay:150ms]" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-bounce [animation-delay:300ms]" />
+                        <div className="flex items-center gap-1.5 py-1 text-orange-200">
+                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-bounce" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-bounce [animation-delay:150ms]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-bounce [animation-delay:300ms]" />
                           <span className="ml-1 font-mono text-[10px]">
                             Synthesizing verified portfolio data...
                           </span>
@@ -339,14 +337,14 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
                       )}
 
                       {!isUser && msg.sources && msg.sources.length > 0 && (
-                        <div className="mt-2 pt-2 border-t border-white/[0.08] flex flex-wrap items-center gap-1">
-                          <span className="text-[10px] font-mono text-slate-400">
+                        <div className="mt-2 pt-2 border-t border-white/[0.1] flex flex-wrap items-center gap-1">
+                          <span className="text-[10px] font-mono text-stone-300">
                             Sources:
                           </span>
                           {msg.sources.map((src, idx) => (
                             <span
                               key={idx}
-                              className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-400/20"
+                              className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-red-500/12 text-red-200 border border-red-400/25"
                             >
                               {src}
                             </span>
@@ -356,8 +354,8 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
                     </div>
 
                     {isUser && (
-                      <div className="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center shrink-0 mt-0.5">
-                        <User className="w-3.5 h-3.5 text-cyan-200" />
+                      <div className="w-7 h-7 rounded-lg bg-white/10 border border-white/25 flex items-center justify-center shrink-0 mt-0.5">
+                        <User className="w-3.5 h-3.5 text-white" />
                       </div>
                     )}
                   </div>
@@ -366,9 +364,9 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
             </div>
 
             {/* Suggested Follow-up Chips */}
-            <div className="px-4 py-2 border-t border-white/[0.06] bg-[#070a0f]">
-              <div className="text-[10px] font-mono text-slate-400 mb-1.5 flex items-center gap-1">
-                <MessageSquareCode className="w-3 h-3 text-emerald-400" />
+            <div className="px-4 py-2 border-t border-white/[0.08] bg-[#0e0807]">
+              <div className="text-[10px] font-mono text-stone-300 mb-1.5 flex items-center gap-1">
+                <MessageSquareCode className="w-3 h-3 text-orange-400" />
                 <span>SUGGESTED QUERIES:</span>
               </div>
               <div className="flex flex-wrap gap-1.5 pb-0.5">
@@ -378,7 +376,7 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
                     type="button"
                     disabled={isStreaming}
                     onClick={() => sendMessage(sug)}
-                    className="text-left text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400/40 text-slate-300 hover:text-white transition"
+                    className="text-left text-[11px] px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-orange-500/15 border border-white/12 hover:border-orange-400/45 text-stone-200 hover:text-white transition"
                   >
                     {sug}
                   </button>
@@ -392,20 +390,20 @@ export const AIChatbotWidget: React.FC<AIChatbotWidgetProps> = ({
                 e.preventDefault();
                 sendMessage();
               }}
-              className="p-3 border-t border-white/[0.08] bg-[#070a0f] flex items-center gap-2"
+              className="p-3 border-t border-white/[0.1] bg-[#0e0807] flex items-center gap-2"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about Saurav's projects, skills, RAG, MCP..."
-                className="flex-1 min-w-0 min-h-[40px] bg-white/[0.04] border border-white/10 focus:border-cyan-400/60 rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                className="flex-1 min-w-0 min-h-[40px] bg-white/[0.05] border border-white/15 focus:border-orange-400/70 rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-stone-400 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isStreaming}
                 aria-label="Send message"
-                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 disabled:opacity-40 text-slate-950 transition shrink-0"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-600 to-red-600 hover:brightness-110 disabled:opacity-40 text-white transition shrink-0"
               >
                 <Send className="w-4 h-4" />
               </button>

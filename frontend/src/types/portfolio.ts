@@ -108,35 +108,6 @@ export interface PortfolioData {
   certifications: Certification[];
 }
 
-export interface GitHubRepo {
-  name: string;
-  html_url: string;
-  description: string;
-  language: string;
-  topics: string[];
-  stargazers_count?: number | null;
-  forks_count?: number | null;
-  updated_at?: string;
-}
-
-export interface GitHubProfileData {
-  source: string;
-  cached: boolean;
-  profile: {
-    username: string;
-    name: string;
-    avatar_url?: string;
-    html_url: string;
-    bio: string;
-    location: string;
-    public_repos?: number | null;
-    followers?: number | null;
-    following?: number | null;
-  };
-  repositories: GitHubRepo[];
-  languages: Record<string, number>;
-}
-
 export interface ContactSubmissionItem {
   id: number;
   name: string;
