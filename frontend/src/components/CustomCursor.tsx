@@ -31,7 +31,7 @@ export const CustomCursor: React.FC = () => {
       aria-hidden="true"
     >
       <div
-        className="w-72 h-72 rounded-full bg-gradient-to-tr from-emerald-500/[0.07] to-cyan-400/[0.07] blur-3xl transition-transform duration-75 ease-out"
+        className="w-72 h-72 rounded-full bg-gradient-to-tr from-orange-500/[0.08] to-red-500/[0.08] blur-3xl transition-transform duration-75 ease-out"
         style={{
           transform: `translate3d(${pos.x - 144}px, ${pos.y - 144}px, 0)`,
         }}
