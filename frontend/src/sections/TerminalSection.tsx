@@ -251,13 +251,12 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
             <span className="section-gradient-text">CLI Command Shell</span>
           </h2>
           <p className="text-sm text-slate-400 mt-2 prose-measure">
-            Execute real commands (
+            Run a command or click a shortcut to query my portfolio (
             <code className="text-emerald-300 font-mono">skills</code>,{' '}
             <code className="text-cyan-300 font-mono">projects</code>,{' '}
             <code className="text-emerald-300 font-mono">experience</code>,{' '}
             <code className="text-cyan-300 font-mono">certifications</code>,{' '}
-            <code className="text-emerald-300 font-mono">contact</code>) or
-            click any shortcut below.
+            <code className="text-emerald-300 font-mono">contact</code>).
           </p>
         </div>
 
