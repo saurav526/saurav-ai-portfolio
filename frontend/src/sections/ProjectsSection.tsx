@@ -69,9 +69,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             </h2>
 
             <p className="text-sm text-slate-400 mt-2 prose-measure">
-              Every project includes problem formulation, interactive system
-              architecture diagrams, technical workflows, and GitHub source
-              repositories.
+              Each case study covers the problem, architecture diagram, and code.
             </p>
           </div>
 
