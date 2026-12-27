@@ -104,7 +104,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-xs font-semibold"
+          className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-xl bg-gradient-to-r from-orange-600 to-red-600 text-white text-xs font-semibold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to Portfolio</span>
@@ -141,21 +141,21 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
   return (
     <main className="relative min-h-screen pt-24 pb-24 overflow-hidden z-10">
-      <Section3DBackdrop variant="cyber" accent="cyan" />
+      <Section3DBackdrop variant="cyber" accent="orange" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Back Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-3.5 min-h-[42px] rounded-xl bg-[#0d121a] hover:bg-[#131a25] border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition"
+            className="inline-flex items-center gap-2 px-3.5 min-h-[42px] rounded-xl bg-[#160e0d] hover:bg-[#1f1210] border border-white/15 text-xs font-mono text-stone-200 hover:text-white transition"
           >
-            <ArrowLeft className="w-4 h-4 text-cyan-300 shrink-0" />
+            <ArrowLeft className="w-4 h-4 text-orange-400 shrink-0" />
             <span>Back to All Projects</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-xs font-mono px-3 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/30 text-emerald-200 tabular-numerals">
+            <span className="text-xs font-mono px-3 py-1.5 rounded-full bg-orange-500/15 border border-orange-400/35 text-orange-200 tabular-numerals">
               Case Study {String(project.display_order).padStart(2, '0')} /{' '}
               {String(portfolio.projects.length).padStart(2, '0')}
             </span>
@@ -164,9 +164,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 href={project.live_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-semibold text-emerald-200 transition"
+                className="inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-white hover:bg-orange-50 border border-white text-xs font-semibold text-[#140a08] transition"
               >
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                <ExternalLink className="w-3.5 h-3.5 text-red-600 shrink-0" />
                 <span>Open Live Vercel App</span>
               </a>
             )}
@@ -175,7 +175,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 href={project.github_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-xs font-semibold text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.28)] transition"
+                className="inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-xl bg-gradient-to-r from-orange-600 via-red-600 to-red-500 hover:brightness-110 text-xs font-semibold text-white shadow-[0_0_20px_rgba(239,68,68,0.3)] transition"
               >
                 <Github className="w-4 h-4 shrink-0" />
                 <span>View Source on GitHub</span>
@@ -215,20 +215,20 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 {project.title}
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-4xl">
+              <p className="text-sm sm:text-base text-stone-200 leading-relaxed max-w-4xl">
                 {project.overview}
               </p>
 
               {project.disclaimer && (
-                <div className="rounded-xl border border-amber-400/35 bg-amber-500/10 p-4 flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
-                  <p className="text-xs sm:text-sm text-amber-100 leading-relaxed">
+                <div className="rounded-xl border border-orange-400/35 bg-orange-500/12 p-4 flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-orange-300 shrink-0 mt-0.5" />
+                  <p className="text-xs sm:text-sm text-orange-100 leading-relaxed">
                     {project.disclaimer}
                   </p>
                 </div>
               )}
 
-              <div className="pt-3 border-t border-white/[0.08] flex flex-wrap gap-2">
+              <div className="pt-3 border-t border-white/[0.1] flex flex-wrap gap-2">
                 {project.tech_stack.map((tech) => (
                   <span
                     key={tech}
@@ -245,24 +245,24 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         {/* Problem Statement & Proposed Solution */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Tilt3DCard intensity={7} className="rounded-2xl">
-            <div className="h-full rounded-2xl studio-hairline bg-[#0d121a] p-6">
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-rose-300 mb-3">
-                <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+            <div className="h-full rounded-2xl studio-hairline bg-[#140c0b] p-6">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-red-300 mb-3">
+                <ShieldAlert className="w-4 h-4 text-red-400 shrink-0" />
                 <span>Problem Statement</span>
               </div>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-stone-200 leading-relaxed">
                 {project.problem_statement}
               </p>
             </div>
           </Tilt3DCard>
 
           <Tilt3DCard intensity={7} className="rounded-2xl">
-            <div className="h-full rounded-2xl studio-hairline bg-[#0d121a] p-6">
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-300 mb-3">
-                <Lightbulb className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="h-full rounded-2xl studio-hairline bg-[#140c0b] p-6">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-orange-300 mb-3">
+                <Lightbulb className="w-4 h-4 text-orange-400 shrink-0" />
                 <span>Proposed Engineering Solution</span>
               </div>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-stone-200 leading-relaxed">
                 {project.proposed_solution}
               </p>
             </div>
@@ -277,11 +277,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         />
 
         {/* Interactive Pipeline Execution Simulator */}
-        <div className="rounded-2xl studio-hairline border-emerald-400/25 bg-[#080c12] p-6">
+        <div className="rounded-2xl studio-hairline border-orange-400/30 bg-[#0d0707] p-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
             <div>
-              <div className="text-xs font-mono uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-                <Code2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="text-xs font-mono uppercase tracking-wider text-orange-300 flex items-center gap-1.5">
+                <Code2 className="w-4 h-4 text-red-400 shrink-0" />
                 <span>Interactive System Workflow Trace</span>
               </div>
               <h3 className="text-base font-display font-bold text-white mt-0.5">
@@ -292,7 +292,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               type="button"
               onClick={triggerSimulation}
               disabled={simRunning}
-              className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-xs font-semibold text-slate-950 transition"
+              className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-xl bg-gradient-to-r from-orange-600 to-red-600 hover:brightness-110 text-xs font-semibold text-white transition"
             >
               <Play className="w-3.5 h-3.5 shrink-0" />
               <span>
@@ -301,14 +301,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             </button>
           </div>
 
-          <div className="rounded-xl bg-[#05070a] border border-white/[0.08] p-4 font-mono text-xs space-y-2">
+          <div className="rounded-xl bg-[#070404] border border-white/[0.1] p-4 font-mono text-xs space-y-2">
             {simLines.slice(0, simStep).map((line, i) => (
               <motion.div
                 key={i}
                 initial={prefersReduced ? false : { opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.2 }}
-                className="text-emerald-300 leading-relaxed"
+                className="text-orange-200 leading-relaxed"
               >
                 {line}
               </motion.div>
@@ -318,18 +318,18 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
         {/* Technical Workflow & Key Features */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 rounded-2xl studio-hairline bg-[#0d121a] p-6 space-y-4">
+          <div className="lg:col-span-6 rounded-2xl studio-hairline bg-[#140c0b] p-6 space-y-4">
             <h3 className="text-base font-display font-bold text-white flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-cyan-400 shrink-0" />
+              <Cpu className="w-4 h-4 text-orange-400 shrink-0" />
               <span>Step-by-Step Technical Workflow</span>
             </h3>
             <div className="space-y-3">
               {project.technical_workflow.map((step, i) => (
                 <div
                   key={i}
-                  className="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.08] text-xs sm:text-sm text-slate-300 leading-relaxed"
+                  className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.1] text-xs sm:text-sm text-stone-200 leading-relaxed"
                 >
-                  <span className="font-mono text-emerald-300 font-bold mr-2 tabular-numerals">
+                  <span className="font-mono text-red-400 font-bold mr-2 tabular-numerals">
                     {String(i + 1).padStart(2, '0')}.
                   </span>
                   {step}
@@ -339,36 +339,36 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           </div>
 
           <div className="lg:col-span-6 space-y-6">
-            <div className="rounded-2xl studio-hairline bg-[#0d121a] p-6 space-y-3">
+            <div className="rounded-2xl studio-hairline bg-[#140c0b] p-6 space-y-3">
               <h3 className="text-base font-display font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+                <Sparkles className="w-4 h-4 text-orange-400 shrink-0" />
                 <span>Key Features</span>
               </h3>
               <div className="space-y-2.5">
                 {project.key_features.map((feat, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-stone-200"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
                     <span>{feat}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-2xl studio-hairline bg-[#0d121a] p-6 space-y-3">
+            <div className="rounded-2xl studio-hairline bg-[#140c0b] p-6 space-y-3">
               <h3 className="text-base font-display font-bold text-white flex items-center gap-2">
-                <Wrench className="w-4 h-4 text-cyan-400 shrink-0" />
+                <Wrench className="w-4 h-4 text-red-400 shrink-0" />
                 <span>Implementation Details</span>
               </h3>
               <div className="space-y-2.5">
                 {project.implementation_details.map((det, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-stone-200"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-2 shrink-0" />
                     <span>{det}</span>
                   </div>
                 ))}
@@ -379,28 +379,28 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
         {/* Challenges & Future Improvements */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl studio-hairline bg-[#0d121a] p-6 space-y-3">
+          <div className="rounded-2xl studio-hairline bg-[#140c0b] p-6 space-y-3">
             <h3 className="text-base font-display font-bold text-white">
               Engineering Challenges &amp; Solutions
             </h3>
             {project.challenges.map((ch, i) => (
               <p
                 key={i}
-                className="text-xs sm:text-sm text-slate-300 leading-relaxed"
+                className="text-xs sm:text-sm text-stone-200 leading-relaxed"
               >
                 • {ch}
               </p>
             ))}
           </div>
 
-          <div className="rounded-2xl studio-hairline bg-[#0d121a] p-6 space-y-3">
+          <div className="rounded-2xl studio-hairline bg-[#140c0b] p-6 space-y-3">
             <h3 className="text-base font-display font-bold text-white">
               Future Production Roadmap
             </h3>
             {project.future_improvements.map((imp, i) => (
               <p
                 key={i}
-                className="text-xs sm:text-sm text-slate-300 leading-relaxed"
+                className="text-xs sm:text-sm text-stone-200 leading-relaxed"
               >
                 • {imp}
               </p>
@@ -409,13 +409,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         </div>
 
         {/* Prev / Next Case Study Navigation */}
-        <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-6 border-t border-white/[0.1] flex flex-col sm:flex-row items-center justify-between gap-4">
           {prevProject ? (
             <Link
               to={`/projects/${prevProject.slug}`}
-              className="w-full sm:w-auto inline-flex items-center gap-2.5 px-4 min-h-[46px] rounded-xl bg-[#0d121a] hover:bg-[#131a25] border border-white/10 text-xs text-slate-200 transition"
+              className="w-full sm:w-auto inline-flex items-center gap-2.5 px-4 min-h-[46px] rounded-xl bg-[#160e0d] hover:bg-[#1f1210] border border-white/15 text-xs text-white transition"
             >
-              <ArrowLeft className="w-4 h-4 text-cyan-300 shrink-0" />
+              <ArrowLeft className="w-4 h-4 text-orange-300 shrink-0" />
               <span className="truncate">Previous: {prevProject.title}</span>
             </Link>
           ) : (
@@ -425,10 +425,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           {nextProject && (
             <Link
               to={`/projects/${nextProject.slug}`}
-              className="w-full sm:w-auto inline-flex items-center justify-end gap-2.5 px-4 min-h-[46px] rounded-xl bg-[#0d121a] hover:bg-[#131a25] border border-white/10 text-xs text-slate-200 transition"
+              className="w-full sm:w-auto inline-flex items-center justify-end gap-2.5 px-4 min-h-[46px] rounded-xl bg-[#160e0d] hover:bg-[#1f1210] border border-white/15 text-xs text-white transition"
             >
               <span className="truncate">Next: {nextProject.title}</span>
-              <ArrowRight className="w-4 h-4 text-emerald-300 shrink-0" />
+              <ArrowRight className="w-4 h-4 text-red-400 shrink-0" />
             </Link>
           )}
         </div>
