@@ -239,24 +239,24 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
 
   return (
     <section id="terminal" className="relative py-24 overflow-hidden">
-      <Section3DBackdrop variant="matrix" accent="emerald" />
+      <Section3DBackdrop variant="matrix" accent="red" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs font-mono text-emerald-300 mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/12 border border-red-400/30 text-xs font-mono text-red-200 mb-3">
             <span>05 // INTERACTIVE AI DEVELOPER TERMINAL</span>
           </div>
           <h2 className="font-display-section font-bold text-white">
             Query My Portfolio via{' '}
             <span className="section-gradient-text">CLI Command Shell</span>
           </h2>
-          <p className="text-sm text-slate-400 mt-2 prose-measure">
+          <p className="text-sm text-stone-300 mt-2 prose-measure">
             Run a command or click a shortcut to query my portfolio (
-            <code className="text-emerald-300 font-mono">skills</code>,{' '}
-            <code className="text-cyan-300 font-mono">projects</code>,{' '}
-            <code className="text-emerald-300 font-mono">experience</code>,{' '}
-            <code className="text-cyan-300 font-mono">certifications</code>,{' '}
-            <code className="text-emerald-300 font-mono">contact</code>).
+            <code className="text-orange-300 font-mono">skills</code>,{' '}
+            <code className="text-white font-mono">projects</code>,{' '}
+            <code className="text-red-300 font-mono">experience</code>,{' '}
+            <code className="text-orange-300 font-mono">certifications</code>,{' '}
+            <code className="text-white font-mono">contact</code>).
           </p>
         </div>
 
@@ -267,9 +267,9 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
               key={cmd}
               type="button"
               onClick={() => executeCommand(cmd)}
-              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-[#0d121a] hover:bg-emerald-500/15 border border-white/[0.09] hover:border-emerald-400/40 text-xs font-mono text-cyan-300 transition"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-[#160e0d] hover:bg-orange-500/15 border border-white/[0.12] hover:border-orange-400/50 text-xs font-mono text-white transition"
             >
-              <Play className="w-3 h-3 text-emerald-400 shrink-0" />
+              <Play className="w-3 h-3 text-orange-400 shrink-0" />
               <span>{cmd}</span>
             </button>
           ))}
@@ -279,18 +279,18 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
         <Tilt3DCard
           intensity={5}
           pedestal
-          glowColor="rgba(16, 185, 129, 0.2)"
+          glowColor="rgba(239, 68, 68, 0.22)"
           className="rounded-2xl"
         >
-          <div className="rounded-2xl studio-hairline bg-[#06090e] shadow-[0_25px_80px_rgba(0,0,0,0.85)] overflow-hidden font-mono">
+          <div className="rounded-2xl studio-hairline bg-[#0a0606] shadow-[0_25px_80px_rgba(0,0,0,0.85)] overflow-hidden font-mono">
             {/* Terminal Title Bar */}
-            <div className="px-4 py-3 border-b border-white/[0.08] bg-[#0c1118] flex items-center justify-between gap-3">
+            <div className="px-4 py-3 border-b border-white/[0.1] bg-[#140c0b] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="w-3 h-3 rounded-full bg-rose-400/80 shrink-0" />
-                <span className="w-3 h-3 rounded-full bg-amber-400/80 shrink-0" />
-                <span className="w-3 h-3 rounded-full bg-emerald-400/85 shrink-0" />
-                <span className="ml-2 text-xs text-slate-300 flex items-center gap-1.5 truncate">
-                  <TerminalIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span className="w-3 h-3 rounded-full bg-red-500 shrink-0" />
+                <span className="w-3 h-3 rounded-full bg-orange-400 shrink-0" />
+                <span className="w-3 h-3 rounded-full bg-white/90 shrink-0" />
+                <span className="ml-2 text-xs text-stone-200 flex items-center gap-1.5 truncate">
+                  <TerminalIcon className="w-3.5 h-3.5 text-orange-400 shrink-0" />
                   <span className="truncate">
                     visitor@saurav-portfolio: ~ (zsh)
                   </span>
@@ -298,13 +298,13 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <span className="hidden sm:inline text-[11px] text-slate-500 tabular-numerals">
+                <span className="hidden sm:inline text-[11px] text-stone-400 tabular-numerals">
                   {cmdHistory.length} cmds
                 </span>
                 <button
                   type="button"
                   onClick={() => executeCommand('clear')}
-                  className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white transition"
+                  className="inline-flex items-center gap-1 text-xs text-stone-300 hover:text-white transition"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Clear</span>
@@ -319,7 +319,7 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
             >
               {entries.map((entry) => (
                 <div key={entry.id} className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-emerald-400">
+                  <div className="flex items-center gap-2 text-orange-400">
                     <span>visitor@saurav-portfolio:~$</span>
                     <span className="text-white font-semibold">
                       {entry.command}
@@ -328,8 +328,8 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
                   <pre
                     className={`whitespace-pre-wrap leading-relaxed pl-3 border-l-2 ${
                       entry.isError
-                        ? 'text-rose-400 border-rose-500/40'
-                        : 'text-slate-300 border-emerald-400/40'
+                        ? 'text-red-400 border-red-500/60'
+                        : 'text-stone-200 border-orange-500/50'
                     }`}
                   >
                     {entry.output}
@@ -345,7 +345,7 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
                 }}
                 className="flex items-center gap-2 pt-2"
               >
-                <span className="text-emerald-400 shrink-0">
+                <span className="text-orange-400 shrink-0">
                   visitor@saurav-portfolio:~$
                 </span>
                 <input
@@ -355,9 +355,9 @@ export const TerminalSection: React.FC<TerminalSectionProps> = ({
                   onKeyDown={handleKeyDown}
                   placeholder="Type a command (e.g., skills, projects, about)..."
                   aria-label="Terminal command input"
-                  className="flex-1 min-w-0 bg-transparent text-white focus:outline-none placeholder:text-slate-600"
+                  className="flex-1 min-w-0 bg-transparent text-white focus:outline-none placeholder:text-stone-500"
                 />
-                <span className="w-2 h-4 bg-emerald-400 animate-pulse shrink-0" />
+                <span className="w-2 h-4 bg-red-500 animate-pulse shrink-0" />
               </form>
             </div>
           </div>
