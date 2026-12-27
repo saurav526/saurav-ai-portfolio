@@ -24,11 +24,8 @@ interface HeroSectionProps {
 }
 
 const ROLES = [
-  'Data Scientist',
   'AI Engineer',
-  'Machine Learning Engineer',
-  'Generative AI Developer',
-  'Agentic AI Systems Builder',
+  'Data Scientist',
 ];
 
 const ORBIT_NODES = [
@@ -202,8 +199,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {[
                 'AI Engineer',
                 'Data Scientist',
-                'Machine Learning Engineer',
-                'Generative AI Developer',
               ].map((tag) => (
                 <span
                   key={tag}
@@ -383,7 +378,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       <div className="absolute -bottom-3.5 inset-x-0 flex justify-center pointer-events-none preserve-3d">
                         <div className="depth-z-lg whitespace-nowrap px-3.5 py-1 rounded-full bg-[#090d14]/95 border border-cyan-400/45 text-[11px] font-mono text-cyan-200 shadow-lg flex items-center gap-1.5 backdrop-blur-md">
                           <BrainCircuit className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                          <span>Saurav Kumar • AI Architect</span>
+                          <span>Saurav Kumar • AI Engineer</span>
                         </div>
                       </div>
                     </div>
