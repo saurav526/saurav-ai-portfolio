@@ -41,7 +41,7 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
               Interactive 3D System Architecture Pipeline
             </h4>
             <p className="text-xs text-slate-400">
-              Click any architectural node to inspect data flow &amp; layer responsibilities
+              Click a node to inspect layer data flow.
             </p>
           </div>
         </div>
