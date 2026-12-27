@@ -7,18 +7,18 @@
   --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Perceptual OKLCH Tokens — Archetype: Obsidian & Acid Emerald + Signal Cyan */
-  --brand-h: 164;
-  --surface: oklch(0.115 0.012 215);
-  --surface-elevated: oklch(0.155 0.015 215);
-  --surface-card: oklch(0.185 0.017 215);
-  --ink: oklch(0.965 0.006 210);
-  --ink-muted: oklch(0.735 0.016 215);
-  --accent: oklch(0.74 0.17 var(--brand-h));
-  --accent-hover: oklch(from var(--accent) calc(l + 0.05) c h);
-  --accent-2: oklch(0.79 0.13 202);
-  --accent-warm: oklch(0.83 0.15 84);
-  --border-hairline: rgba(255, 255, 255, 0.09);
+  /* Perceptual OKLCH Tokens — Archetype: Volcanic Obsidian + Pearl White + Orange-Red */
+  --brand-h: 36;
+  --surface: oklch(0.112 0.014 26);
+  --surface-elevated: oklch(0.155 0.018 24);
+  --surface-card: oklch(0.19 0.022 24);
+  --ink: oklch(0.985 0.004 40);
+  --ink-muted: oklch(0.755 0.016 32);
+  --accent: oklch(0.71 0.2 42);
+  --accent-hover: oklch(from var(--accent) calc(l + 0.04) c h);
+  --accent-2: oklch(0.64 0.23 24);
+  --accent-pearl: oklch(0.985 0.005 60);
+  --border-hairline: rgba(255, 255, 255, 0.1);
 
   /* Fluid Display Type Scale */
   --text-hero: clamp(2.15rem, 4.1vw + 0.9rem, 3.75rem);
@@ -27,10 +27,10 @@
 }
 
 [data-contrast='slate'] {
-  --surface: oklch(0.15 0.018 228);
-  --surface-elevated: oklch(0.195 0.02 225);
-  --surface-card: oklch(0.225 0.022 225);
-  --border-hairline: rgba(148, 210, 235, 0.14);
+  --surface: oklch(0.155 0.02 26);
+  --surface-elevated: oklch(0.2 0.024 25);
+  --surface-card: oklch(0.235 0.026 25);
+  --border-hairline: rgba(255, 214, 190, 0.15);
 }
 
 @layer base {
@@ -38,14 +38,14 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     color: var(--ink);
-    background-color: #07090d;
+    background-color: #0b0707;
     background-color: var(--surface);
     line-height: 1.55;
   }
 
   body {
     margin: 0;
-    background-color: #07090d;
+    background-color: #0b0707;
     background-color: var(--surface);
     color: var(--ink);
     overflow-x: hidden;
@@ -114,30 +114,30 @@
   }
 
   .surface-studio {
-    background-color: rgba(13, 18, 25, 0.92);
+    background-color: rgba(20, 12, 11, 0.92);
     background-color: color-mix(in oklch, var(--surface-elevated) 92%, transparent);
     border-color: var(--border-hairline);
   }
 
   .surface-studio-deep {
-    background-color: rgba(9, 13, 19, 0.95);
+    background-color: rgba(14, 9, 8, 0.95);
     background-color: color-mix(in oklch, var(--surface) 95%, transparent);
     border-color: var(--border-hairline);
   }
 
   .hero-gradient-text {
-    color: #34d399;
+    color: #fb923c;
     background: linear-gradient(
       95deg,
-      #a7f3d0 0%,
-      #22d3ee 52%,
-      #fbbf24 100%
+      #ffffff 0%,
+      #fb923c 52%,
+      #ef4444 100%
     );
     background: linear-gradient(
       95deg in oklch,
-      oklch(0.91 0.12 162),
-      oklch(0.83 0.14 198),
-      oklch(0.85 0.15 86)
+      oklch(0.99 0.005 60),
+      oklch(0.76 0.19 46),
+      oklch(0.64 0.23 24)
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -145,16 +145,18 @@
   }
 
   .section-gradient-text {
-    color: #22d3ee;
+    color: #fb923c;
     background: linear-gradient(
       92deg,
-      #6ee7b7 0%,
-      #22d3ee 100%
+      #fff7ed 0%,
+      #fb923c 55%,
+      #ef4444 100%
     );
     background: linear-gradient(
       92deg in oklch,
-      oklch(0.84 0.15 162),
-      oklch(0.82 0.13 200)
+      oklch(0.98 0.012 58),
+      oklch(0.75 0.19 45),
+      oklch(0.65 0.22 24)
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -162,15 +164,15 @@
   }
 
   .studio-hairline {
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }
 
   .pedestal-shadow {
     background: radial-gradient(
       ellipse at center,
-      rgba(2, 6, 12, 0.85) 0%,
-      rgba(16, 185, 129, 0.12) 45%,
+      rgba(10, 4, 4, 0.88) 0%,
+      rgba(249, 115, 22, 0.16) 45%,
       transparent 75%
     );
     filter: blur(12px);
@@ -201,7 +203,7 @@
   background: linear-gradient(
     105deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.26) 50%,
     transparent 80%
   );
   animation: shimmerSweep 5.4s ease-in-out infinite;
