@@ -23,57 +23,49 @@ const CATEGORIES = [
   {
     number: '01',
     name: 'Programming',
-    description:
-      'Core programming languages, problem solving, and software development.',
+    description: 'Languages and algorithmic fundamentals.',
     icon: Code2,
   },
   {
     number: '02',
     name: 'AI and Machine Learning',
-    description:
-      'Machine learning, deep learning, NLP, computer vision, and model development.',
+    description: 'ML, deep learning, NLP, and modeling.',
     icon: BrainCircuit,
   },
   {
     number: '03',
     name: 'Generative AI and Agentic AI',
-    description:
-      'LLMs, RAG, AI agents, multi-agent systems, LLM evaluation, and AI security.',
+    description: 'LLMs, RAG, multi-agent flows, and MCP.',
     icon: Sparkles,
   },
   {
     number: '04',
     name: 'Frameworks and Libraries',
-    description:
-      'Libraries and frameworks for AI engineering, data science, and application development.',
+    description: 'Python ML, data, and API libraries.',
     icon: Layers,
   },
   {
     number: '05',
     name: 'Backend Development',
-    description:
-      'API development, backend architecture, authentication, and system integration.',
+    description: 'API design, auth, and backend services.',
     icon: Server,
   },
   {
     number: '06',
     name: 'Databases',
-    description:
-      'Relational databases, NoSQL databases, data modelling, and database management.',
+    description: 'Relational and document data storage.',
     icon: Database,
   },
   {
     number: '07',
     name: 'Cloud and MLOps',
-    description:
-      'Cloud infrastructure, model deployment, CI/CD, monitoring, and LLMOps.',
+    description: 'Containers, tracking, metrics, and version control.',
     icon: Cloud,
   },
   {
     number: '08',
     name: 'Analytics and Development Tools',
-    description:
-      'Data visualization, business intelligence, version control, and development tools.',
+    description: 'Dashboards, notebooks, and developer environments.',
     icon: BarChart3,
   },
 ];
@@ -117,11 +109,11 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
             </h2>
 
             <p className="text-sm text-slate-400 mt-3 prose-measure">
-              Select any engineering domain to inspect all{' '}
+              Select a domain to inspect all{' '}
               <span className="font-mono text-cyan-300 tabular-numerals">
                 {skills.length}
               </span>{' '}
-              applied technologies, frameworks, and infrastructure tools.
+              tools and technologies.
             </p>
           </div>
 
