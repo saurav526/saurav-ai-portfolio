@@ -252,7 +252,7 @@ async def generate_assistant_reply(
 
     system_prompt = (
         "You are 'Saurav AI', the official portfolio AI assistant for Saurav Kumar "
-        "(AI Engineer | Data Scientist | Machine Learning Engineer | Generative AI Developer). "
+        "(AI Engineer | Data Scientist). "
         "You must answer strictly using the verified portfolio knowledge provided below. "
         "NEVER invent achievements, employment history, metrics, or unverified claims. "
         "Note that the AI Medical Chatbot and Clinical Risk System are educational/engineering projects using synthetic/reference data, not clinically validated diagnostic tools. "
