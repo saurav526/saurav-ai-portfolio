@@ -94,7 +94,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
             </span>
           </h2>
           <p className="text-sm text-slate-400 mt-2 prose-measure">
-            Reach out for AI engineering, Data Science internships, Machine Learning collaborations, or technical discussions.
+            Open to AI Engineering and Data Science internships or collaborations.
           </p>
         </div>
 
