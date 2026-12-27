@@ -1,4 +1,4 @@
-import { GitHubProfileData, PortfolioData } from '../types/portfolio';
+import { PortfolioData } from '../types/portfolio';
 import { asset } from '../lib/asset';
 
 export const CERTIFICATIONS_DRIVE_LINK =
@@ -222,7 +222,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
       github_url: 'https://github.com/saurav526/Banking-Agent-System-design',
       disclaimer:
         'Demo Only: Uses a mock LLM and mock SQLite banking database; not for real financial data.',
-      accent_color: '#06b6d4',
+      accent_color: '#ef4444',
       featured: true,
       display_order: 1,
     },
@@ -446,7 +446,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
       github_url: 'https://github.com/saurav526/OpsPilot_AI_Incident_Intelligence',
       disclaimer:
         'Uses synthetic service telemetry and executes strictly read-only investigation steps.',
-      accent_color: '#06b6d4',
+      accent_color: '#f97316',
       featured: true,
       display_order: 4,
     },
@@ -570,7 +570,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
       github_url: 'https://github.com/saurav526/GEN-AI-projects/tree/main/Medical_bot2.0',
       disclaimer:
         'Educational Demo Only: Not clinically validated or intended for medical diagnosis.',
-      accent_color: '#10b981',
+      accent_color: '#f97316',
       featured: true,
       display_order: 6,
     },
@@ -690,105 +690,4 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
       display_order: 6,
     },
   ],
-};
-
-export const FALLBACK_GITHUB_DATA: GitHubProfileData = {
-  source: 'verified_repository_snapshot',
-  cached: false,
-  profile: {
-    username: 'saurav526',
-    name: 'Saurav Kumar',
-    avatar_url: asset('/saurav-profile.jpg'),
-    html_url: 'https://github.com/saurav526',
-    bio: 'AI Engineer | Data Scientist',
-    location: 'Pune, Maharashtra, India',
-    public_repos: null,
-    followers: null,
-    following: null,
-  },
-  repositories: [
-    {
-      name: 'ShopMind-AI---RAG-Based-Intelligent-Shopping-Assistant',
-      html_url: 'https://github.com/saurav526/ShopMind-AI---RAG-Based-Intelligent-Shopping-Assistant',
-      description:
-        'Hybrid FAISS, BM25, and LangGraph shopping assistant over 114 demo products with URL compare and OWASP checks.',
-      language: 'Python',
-      topics: ['rag', 'langgraph', 'faiss', 'fastapi', 'gemini', 'react', 'typescript', 'owasp'],
-      stargazers_count: null,
-      forks_count: null,
-      updated_at: '2026-12-25T06:23:50Z',
-    },
-    {
-      name: 'Clinical-Risk-Patient-Outcome-Intelligence-System',
-      html_url: 'https://github.com/saurav526/Clinical-Risk-Patient-Outcome-Intelligence-System',
-      description:
-        '30-day readmission predictor on 5,000 synthetic records using Scikit-learn, SHAP, MLflow, FastAPI, PostgreSQL, and Groq.',
-      language: 'Python',
-      topics: ['machine-learning', 'shap', 'mlflow', 'fastapi', 'agentic-ai', 'postgresql', 'docker'],
-      stargazers_count: null,
-      forks_count: null,
-      updated_at: '2026-10-02T23:37:00Z',
-    },
-    {
-      name: 'OpsPilot_AI_Incident_Intelligence',
-      html_url: 'https://github.com/saurav526/OpsPilot_AI_Incident_Intelligence',
-      description:
-        'Incident copilot combining Isolation Forest anomalies on synthetic telemetry with TF-IDF runbooks, FastAPI, and SQLite logs.',
-      language: 'Python',
-      topics: ['anomaly-detection', 'isolation-forest', 'rag', 'fastapi', 'streamlit', 'ai-agent'],
-      stargazers_count: null,
-      forks_count: null,
-      updated_at: '2026-10-13T12:21:00Z',
-    },
-    {
-      name: 'autonomous_cyber_defense',
-      html_url: 'https://github.com/saurav526/autonomous_cyber_defense',
-      description:
-        'Simulated cyber defense pipeline using a Graph Autoencoder and RL response policy on synthetic network telemetry.',
-      language: 'Python',
-      topics: ['graph-neural-networks', 'autoencoder', 'reinforcement-learning', 'cybersecurity', 'streamlit'],
-      stargazers_count: null,
-      forks_count: null,
-      updated_at: '2026-09-04T20:22:00Z',
-    },
-    {
-      name: 'GEN-AI-projects',
-      html_url: 'https://github.com/saurav526/GEN-AI-projects/tree/main/Medical_bot2.0',
-      description:
-        'AI Medical Chatbot built with LangChain, Hugging Face embeddings, FAISS search, memory, and grounded prompts.',
-      language: 'Python',
-      topics: ['langchain', 'faiss', 'rag', 'huggingface', 'generative-ai', 'prompt-engineering'],
-      stargazers_count: null,
-      forks_count: null,
-      updated_at: '2026-08-18T20:33:00Z',
-    },
-    {
-      name: 'expense-tracker-MCP-server',
-      html_url: 'https://github.com/saurav526/expense-tracker-MCP-server',
-      description:
-        'FastMCP server exposing parameterized SQLite expense tools and a live-editable categories resource.',
-      language: 'Python',
-      topics: ['mcp', 'fastmcp', 'sqlite', 'llm-tools', 'python', 'uv'],
-      stargazers_count: null,
-      forks_count: null,
-      updated_at: '2026-10-01T11:59:00Z',
-    },
-    {
-      name: 'Chatbot-',
-      html_url: 'https://github.com/saurav526/Chatbot-',
-      description:
-        'Conversational AI chatbot and LLM pipelines in Python.',
-      language: 'Python',
-      topics: ['chatbot', 'llm', 'python', 'nlp'],
-      stargazers_count: null,
-      forks_count: null,
-      updated_at: '2026-08-24T23:34:00Z',
-    },
-  ],
-  languages: {
-    Python: 6,
-    SQL: 2,
-    'C++': 1,
-    HTML: 1,
-  },
 };
